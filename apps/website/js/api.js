@@ -5,7 +5,13 @@
 //   so all 20 presets, Editor, Projects, Export/Import, Admin Approvals & AI Preset Maker work 100% live!
 
 const LS_KEY = "mg_static_store_v1";
+const TOKEN_KEY = "mg_auth_token";
 let backendMode = null; // "api" | "static"
+
+function getAuthHeader() {
+  const tok = sessionStorage.getItem(TOKEN_KEY) || "";
+  return tok ? { Authorization: `Bearer ${tok}` } : {};
+}
 
 async function detectMode() {
   if (backendMode) return backendMode;
@@ -116,7 +122,7 @@ function compileOfflineAiPrompt(prompt, title) {
 
 async function req(url, options = {}) {
   const resp = await fetch(url, {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    headers: { "Content-Type": "application/json", ...getAuthHeader(), ...(options.headers || {}) },
     ...options
   });
   let data = null;
@@ -130,6 +136,59 @@ async function req(url, options = {}) {
 }
 
 export const API = {
+  async login(email, password) {
+    if ((await detectMode()) === "api") {
+      const res = await req("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+      if (res.token) sessionStorage.setItem(TOKEN_KEY, res.token);
+      return res;
+    }
+    if (email.trim().toLowerCase() === "admin@motioncraft.local" && password === "MotionAdmin@2026") {
+      const tok = `static-admin-${Date.now().toString(36)}`;
+      sessionStorage.setItem(TOKEN_KEY, tok);
+      return { ok: true, token: tok, user: { name: "Administrator (Static Mode)", email, role: "admin" } };
+    }
+    throw new Error("Invalid email or password.");
+  },
+  async register(name, email, password, lang = "en") {
+    if ((await detectMode()) === "api") {
+      const res = await req("/api/auth/register", { method: "POST", body: JSON.stringify({ name, email, password, lang }) });
+      if (res.token) sessionStorage.setItem(TOKEN_KEY, res.token);
+      return res;
+    }
+    const tok = `static-cust-${Date.now().toString(36)}`;
+    sessionStorage.setItem(TOKEN_KEY, tok);
+    return { ok: true, token: tok, user: { name, email, role: "customer" } };
+  },
+  async me() {
+    const tok = sessionStorage.getItem(TOKEN_KEY);
+    if (!tok) return null;
+    if ((await detectMode()) === "api") {
+      try { return (await req("/api/auth/me")).user; } catch { sessionStorage.removeItem(TOKEN_KEY); return null; }
+    }
+    return { name: "Administrator (Static Mode)", email: "admin@motioncraft.local", role: tok.startsWith("static-admin-") ? "admin" : "customer" };
+  },
+  async logout() {
+    if ((await detectMode()) === "api") {
+      try { await req("/api/auth/logout", { method: "POST" }); } catch {}
+    }
+    sessionStorage.removeItem(TOKEN_KEY);
+  },
+  async submitForApproval(template, title = "") {
+    const copy = JSON.parse(JSON.stringify(template));
+    const newId = `${copy.category || "wedding"}-sub-${Date.now().toString(36)}`;
+    copy.id = newId;
+    if (title) copy.name = { ...(copy.name || {}), en: title, hi: title };
+    copy.metadata = { ...(copy.metadata || {}), status: "pending_review", updatedAt: new Date().toISOString() };
+    if ((await detectMode()) === "api") {
+      return req("/api/presets", { method: "POST", body: JSON.stringify({ template: copy, status: "pending_review", note: "Submitted from Visual Editor for admin approval" }) });
+    }
+    const st = readStore();
+    st.customPresets[newId] = copy;
+    st.statuses[newId] = "pending_review";
+    st.logs.unshift({ id: Date.now(), agent: "customer-editor", action: "submit_for_approval", status: "success", detail: `Submitted ${newId} for review.`, created_at: new Date().toISOString() });
+    writeStore(st);
+    return { ok: true, id: newId, status: "pending_review" };
+  },
   async health() {
     if ((await detectMode()) === "api") return req("/api/health");
     const idx = await loadStaticIndex();

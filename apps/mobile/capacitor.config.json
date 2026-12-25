@@ -1,7 +1,7 @@
 {
   "appId": "com.motioncraft.builder",
   "appName": "MotionCraft Builder",
-  "webDir": "../website",
+  "webDir": "../../dist",
   "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"

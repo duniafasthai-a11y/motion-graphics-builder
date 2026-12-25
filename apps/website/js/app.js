@@ -11,6 +11,7 @@ import { renderAdminPage } from "./pages/admin.js";
 const state = {
   lang: localStorage.getItem("mg_lang") || "hi",
   user: JSON.parse(localStorage.getItem("mg_user") || '{"name":"Guest Creator","email":"customer@local"}'),
+  authUser: null,
   cleanup: null,
   thumbRaf: null,
   thumbInstances: []
@@ -77,6 +78,9 @@ function renderTopbar(routeKey) {
     </nav>
     <div class="nav-actions">
       <button class="btn btn-sm" id="lang-toggle">${state.lang === "hi" ? "EN" : "हिंदी"}</button>
+      ${state.authUser
+        ? `<button class="btn btn-sm" id="auth-btn" title="Account / Logout">${state.authUser.role === "admin" ? "🛡 " : "👤 "}${esc(state.authUser.name)}</button>`
+        : `<button class="btn btn-sm btn-accent" id="auth-btn">🔐 ${state.lang === "hi" ? "लॉगिन" : "Login"}</button>`}
       <a class="btn btn-sm btn-primary" href="#/editor/wedding-06-royal-indian-wedding">${t(state.lang, "nav_editor")}</a>
     </div>
   `;
@@ -85,6 +89,76 @@ function renderTopbar(routeKey) {
     localStorage.setItem("mg_lang", state.lang);
     route();
   });
+  bar.querySelector("#auth-btn").addEventListener("click", () => {
+    if (state.authUser) {
+      location.hash = state.authUser.role === "admin" ? "#/admin" : "#/account";
+    } else {
+      openAuthModal();
+    }
+  });
+}
+
+function openAuthModal(defaultTab = "login") {
+  const modal = document.getElementById("modal-root");
+  let tab = defaultTab;
+
+  const paint = () => {
+    modal.classList.remove("hidden");
+    modal.innerHTML = `
+      <div class="modal-box" style="width:min(440px,94vw);display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;font-size:1.25rem;">${tab === "login" ? "🔐 Sign In" : "✨ Create Account"}</h2>
+          <button class="btn btn-xs" id="m-close">✕</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="pill ${tab === "login" ? "active" : ""}" id="m-tab-login">Login</button>
+          <button class="pill ${tab === "register" ? "active" : ""}" id="m-tab-reg">Sign Up</button>
+          <button class="pill" id="m-go-admin" style="margin-left:auto;">🛡 Admin Panel</button>
+        </div>
+        ${tab === "register" ? `<label class="field">Full Name <input class="input" id="m-name" placeholder="Rahul Sharma" /></label>` : ""}
+        <label class="field">Email (Login ID) <input class="input" id="m-email" type="email" placeholder="you@example.com" autocomplete="username" /></label>
+        <label class="field">Password <input class="input" id="m-pass" type="password" placeholder="Min 6 characters" autocomplete="${tab === "login" ? "current-password" : "new-password"}" /></label>
+        <button class="btn btn-primary" id="m-submit">${tab === "login" ? "Sign In" : "Create Account"}</button>
+        <div id="m-err" style="color:#fda4af;font-size:0.84rem;"></div>
+        <p style="margin:0;font-size:0.76rem;color:var(--text-muted);">
+          Admin login: <code>admin@motioncraft.local</code> (password via <code>#/admin</code> panel).
+        </p>
+      </div>
+    `;
+    modal.querySelector("#m-close").addEventListener("click", () => modal.classList.add("hidden"));
+    modal.querySelector("#m-tab-login").addEventListener("click", () => { tab = "login"; paint(); });
+    modal.querySelector("#m-tab-reg").addEventListener("click", () => { tab = "register"; paint(); });
+    modal.querySelector("#m-go-admin").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      location.hash = "#/admin";
+    });
+    const submit = async () => {
+      const email = modal.querySelector("#m-email").value.trim();
+      const pass = modal.querySelector("#m-pass").value;
+      const errEl = modal.querySelector("#m-err");
+      errEl.textContent = "";
+      try {
+        let res;
+        if (tab === "login") {
+          res = await API.login(email, pass);
+        } else {
+          const name = modal.querySelector("#m-name").value.trim() || "Creator";
+          res = await API.register(name, email, pass, state.lang);
+        }
+        state.authUser = res.user;
+        state.user = { name: res.user.name, email: res.user.email };
+        localStorage.setItem("mg_user", JSON.stringify(state.user));
+        modal.classList.add("hidden");
+        ctx.toast(`Welcome, ${res.user.name}!`, "success");
+        route();
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    };
+    modal.querySelector("#m-submit").addEventListener("click", submit);
+    modal.querySelector("#m-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+  };
+  paint();
 }
 
 function presetCardHtml(p) {
@@ -412,10 +486,25 @@ function renderImport(root) {
 }
 
 function renderAccount(root) {
+  const signedIn = Boolean(state.authUser);
   root.innerHTML = `
     <div class="container" style="max-width:680px;">
       <h1 class="page-title">${t(state.lang, "nav_account")}</h1>
-      <p class="page-sub" style="margin-bottom:20px;">Customer profile &amp; language preference synced to SQLite.</p>
+      <p class="page-sub" style="margin-bottom:20px;">Manage your login session, profile &amp; language preference.</p>
+
+      <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+        <div>
+          <div style="font-weight:700;">${signedIn ? `Signed in as ${esc(state.authUser.name)}` : "Not signed in"}</div>
+          <div style="font-size:0.84rem;color:var(--text-muted);">${signedIn ? `${esc(state.authUser.email)} • Role: ${esc(state.authUser.role)}` : "Sign in or create an account to save projects under your name."}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${signedIn
+            ? `<button class="btn btn-sm btn-danger" id="acc-logout">Logout</button>`
+            : `<button class="btn btn-sm btn-primary" id="acc-login">🔐 Login / Sign Up</button>`}
+          <a class="btn btn-sm" href="#/admin">🛡 Admin Login Panel</a>
+        </div>
+      </div>
+
       <div class="panel-card" style="display:flex;flex-direction:column;gap:12px;">
         <label class="field">Full Name <input class="input" id="acc-name" value="${esc(state.user.name)}" /></label>
         <label class="field">Email <input class="input" id="acc-email" value="${esc(state.user.email)}" /></label>
@@ -429,6 +518,13 @@ function renderAccount(root) {
       </div>
     </div>
   `;
+  root.querySelector("#acc-login")?.addEventListener("click", () => openAuthModal("login"));
+  root.querySelector("#acc-logout")?.addEventListener("click", async () => {
+    await API.logout();
+    state.authUser = null;
+    ctx.toast("Logged out.", "info");
+    route();
+  });
   root.querySelector("#acc-save").addEventListener("click", async () => {
     const name = root.querySelector("#acc-name").value.trim() || "Creator";
     const email = root.querySelector("#acc-email").value.trim();
@@ -533,4 +629,4 @@ window.addEventListener("hashchange", route);
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
-route();
+API.me().then((u) => { state.authUser = u; }).catch(() => {}).finally(() => route());

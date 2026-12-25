@@ -93,10 +93,15 @@ class TestAuthAndApprovalFlow(unittest.TestCase):
         self.assertEqual(ap["status"], "published")
 
     def test_gallery_save_share_and_zip_preview_hooks_present(self):
+        app_js = (ROOT / "apps" / "website" / "js" / "app.js").read_text(encoding="utf-8")
         editor_js = (ROOT / "apps" / "website" / "js" / "pages" / "editor.js").read_text(encoding="utf-8")
+        admin_js = (ROOT / "apps" / "website" / "js" / "pages" / "admin.js").read_text(encoding="utf-8")
         packager_js = (ROOT / "packages" / "template-engine" / "packager.js").read_text(encoding="utf-8")
-        for token in ("ed-exp-png", "ed-share", "ed-exp-webm", "ed-submit-approval", "navigator.canShare", "captureStream"):
+        for token in ("ed-exp-png", "ed-share", "ed-exp-webm", "ed-save", "navigator.canShare", "captureStream"):
             self.assertIn(token, editor_js, f"Missing {token} in editor.js")
+        for token in ("auth-btn", "openAuthModal", "m-go-admin"):
+            self.assertIn(token, app_js, f"Missing {token} in app.js")
+        self.assertIn("adm-login-btn", admin_js, "Admin login panel missing")
         self.assertIn("preview.${prev.ext}", packager_js, "ZIP export must bundle rendered preview image")
 
 

@@ -10,6 +10,7 @@ import hashlib
 import json
 import mimetypes
 import os
+import secrets
 import sqlite3
 import sys
 import uuid
@@ -42,6 +43,23 @@ mimetypes.add_type("application/json", ".json")
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def hash_password(password: str, salt: str | None = None) -> str:
+    salt = salt or secrets.token_hex(16)
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), 120_000)
+    return f"pbkdf2${salt}${dk.hex()}"
+
+
+def verify_password(password: str, stored: str | None) -> bool:
+    if not stored or not stored.startswith("pbkdf2$"):
+        return False
+    parts = stored.split("$")
+    if len(parts) != 3:
+        return False
+    _, salt, expected_hex = parts
+    candidate = hash_password(password, salt)
+    return secrets.compare_digest(candidate, stored)
 
 
 class Database:
@@ -114,8 +132,17 @@ class Database:
                     id TEXT PRIMARY KEY,
                     name TEXT NOT NULL,
                     email TEXT UNIQUE NOT NULL,
+                    password_hash TEXT,
                     role TEXT DEFAULT 'customer',
                     lang TEXT DEFAULT 'en',
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS sessions (
+                    token TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    role TEXT NOT NULL,
+                    name TEXT NOT NULL,
                     created_at TEXT NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS assets (
@@ -135,6 +162,10 @@ class Database:
                     created_at TEXT NOT NULL
                 );
             """)
+            # Lightweight migration for existing databases missing password_hash
+            cols = {r[1] for r in c.execute("PRAGMA table_info(customers)").fetchall()}
+            if "password_hash" not in cols:
+                c.execute("ALTER TABLE customers ADD COLUMN password_hash TEXT")
 
     def seed_defaults(self):
         now = utc_now()
@@ -150,13 +181,18 @@ class Database:
                     "INSERT OR IGNORE INTO categories (id,name_en,name_hi,icon,color,sort_order) VALUES (?,?,?,?,?,?)",
                     cat,
                 )
+            admin_pw = os.environ.get("MG_ADMIN_PASSWORD", "MotionAdmin@2026")
             c.execute(
-                "INSERT OR IGNORE INTO customers (id,name,email,role,lang,created_at) VALUES (?,?,?,?,?,?)",
-                ("admin-1", "Administrator", "admin@motioncraft.local", "admin", "en", now),
+                "INSERT OR IGNORE INTO customers (id,name,email,password_hash,role,lang,created_at) VALUES (?,?,?,?,?,?,?)",
+                ("admin-1", "Administrator", "admin@motioncraft.local", hash_password(admin_pw), "admin", "en", now),
             )
             c.execute(
-                "INSERT OR IGNORE INTO customers (id,name,email,role,lang,created_at) VALUES (?,?,?,?,?,?)",
-                ("cust-1", "Guest Creator", "customer@local", "customer", "hi", now),
+                "UPDATE customers SET password_hash=? WHERE email=? AND (password_hash IS NULL OR password_hash='')",
+                (hash_password(admin_pw), "admin@motioncraft.local"),
+            )
+            c.execute(
+                "INSERT OR IGNORE INTO customers (id,name,email,password_hash,role,lang,created_at) VALUES (?,?,?,?,?,?,?)",
+                ("cust-1", "Guest Creator", "customer@local", hash_password("Creator@2026"), "customer", "hi", now),
             )
 
             # Seed presets from disk if not yet imported
@@ -238,7 +274,7 @@ def make_handler(db: Database):
             self.send_header("Content-Length", str(len(body)))
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
             self.send_header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS")
             self.end_headers()
             self.wfile.write(body)
@@ -253,7 +289,7 @@ def make_handler(db: Database):
         def do_OPTIONS(self):
             self.send_response(204)
             self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
             self.send_header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS")
             self.end_headers()
 
@@ -286,7 +322,22 @@ def make_handler(db: Database):
             path = urlparse(self.path).path
             return self._handle_api_delete(path)
 
+        def _get_session(self):
+            auth = self.headers.get("Authorization", "")
+            token = auth[7:].strip() if auth.startswith("Bearer ") else ""
+            if not token:
+                return None
+            with db.conn() as c:
+                r = c.execute("SELECT token,user_id,email,role,name FROM sessions WHERE token=?", (token,)).fetchone()
+            return dict(r) if r else None
+
         def _handle_api_get(self, path: str, qs: dict):
+            if path == "/api/auth/me":
+                sess = self._get_session()
+                if not sess:
+                    return self._send_json({"authenticated": False}, 401)
+                return self._send_json({"authenticated": True, "user": sess})
+
             if path == "/api/health":
                 with db.conn() as c:
                     p_cnt = c.execute("SELECT COUNT(*) FROM presets").fetchone()[0]
@@ -438,6 +489,50 @@ def make_handler(db: Database):
 
         def _handle_api_post(self, path: str, body: dict):
             now = utc_now()
+
+            if path == "/api/auth/login":
+                email = str(body.get("email", "")).strip().lower()
+                pw = str(body.get("password", ""))
+                with db.conn() as c:
+                    u = c.execute("SELECT * FROM customers WHERE email=?", (email,)).fetchone()
+                    if not u or not verify_password(pw, u["password_hash"]):
+                        return self._send_json({"error": "Invalid email or password."}, 401)
+                    token = secrets.token_urlsafe(32)
+                    c.execute(
+                        "INSERT INTO sessions (token,user_id,email,role,name,created_at) VALUES (?,?,?,?,?,?)",
+                        (token, u["id"], u["email"], u["role"], u["name"], now),
+                    )
+                db.log("auth", "login", "success", f"{email} ({u['role']}) signed in.")
+                return self._send_json({"ok": True, "token": token, "user": {"id": u["id"], "name": u["name"], "email": u["email"], "role": u["role"]}})
+
+            if path == "/api/auth/register":
+                email = str(body.get("email", "")).strip().lower()
+                pw = str(body.get("password", ""))
+                name = str(body.get("name", "")).strip() or "Creator"
+                if "@" not in email or len(pw) < 6:
+                    return self._send_json({"error": "Valid email and password (min 6 chars) required."}, 400)
+                cid = f"cust-{uuid.uuid4().hex[:8]}"
+                with db.conn() as c:
+                    exists = c.execute("SELECT id FROM customers WHERE email=?", (email,)).fetchone()
+                    if exists:
+                        return self._send_json({"error": "Account already exists for this email."}, 409)
+                    c.execute(
+                        "INSERT INTO customers (id,name,email,password_hash,role,lang,created_at) VALUES (?,?,?,?,?,?,?)",
+                        (cid, name, email, hash_password(pw), "customer", body.get("lang", "en"), now),
+                    )
+                    token = secrets.token_urlsafe(32)
+                    c.execute(
+                        "INSERT INTO sessions (token,user_id,email,role,name,created_at) VALUES (?,?,?,?,?,?)",
+                        (token, cid, email, "customer", name, now),
+                    )
+                return self._send_json({"ok": True, "token": token, "user": {"id": cid, "name": name, "email": email, "role": "customer"}}, 201)
+
+            if path == "/api/auth/logout":
+                sess = self._get_session()
+                if sess:
+                    with db.conn() as c:
+                        c.execute("DELETE FROM sessions WHERE token=?", (sess["token"],))
+                return self._send_json({"ok": True})
 
             if path == "/api/presets":
                 tpl = body.get("template", body)

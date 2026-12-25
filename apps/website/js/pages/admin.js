@@ -6,6 +6,52 @@ import { t } from "/packages/shared-ui/i18n.js";
 
 export async function renderAdminPage(container, ctx) {
   let activeTab = "presets";
+  let currentUser = await API.me();
+
+  const drawLogin = () => {
+    container.innerHTML = `
+      <div class="container" style="max-width:460px;padding-top:52px;">
+        <div class="panel-card" style="display:flex;flex-direction:column;gap:14px;">
+          <h1 style="margin:0;font-size:1.5rem;">🔐 Admin Sign In</h1>
+          <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">
+            Sign in with your Administrator Email &amp; Password to review approvals, manage presets, and view logs.
+          </p>
+          <label class="field">Admin Email (Login ID)
+            <input class="input" id="adm-email" type="email" value="admin@motioncraft.local" autocomplete="username" />
+          </label>
+          <label class="field">Password
+            <input class="input" id="adm-pass" type="password" placeholder="Enter password" autocomplete="current-password" />
+          </label>
+          <button class="btn btn-primary" id="adm-login-btn">Sign In to Admin Dashboard</button>
+          <div id="adm-login-err" style="color:#fda4af;font-size:0.84rem;"></div>
+          <p style="margin:0;color:var(--text-muted);font-size:0.78rem;">
+            Default local dev login: <code>admin@motioncraft.local</code> / <code>MotionAdmin@2026</code> (override with <code>MG_ADMIN_PASSWORD</code>).
+          </p>
+        </div>
+      </div>
+    `;
+    const submit = async () => {
+      const email = container.querySelector("#adm-email").value.trim();
+      const pass = container.querySelector("#adm-pass").value;
+      const errEl = container.querySelector("#adm-login-err");
+      errEl.textContent = "";
+      try {
+        const res = await API.login(email, pass);
+        if (res.user.role !== "admin") throw new Error("Admin access required.");
+        currentUser = res.user;
+        ctx.toast("Signed in as Administrator!", "success");
+        await draw();
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    };
+    container.querySelector("#adm-login-btn").addEventListener("click", submit);
+    container.querySelector("#adm-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+  };
+
+  if (!currentUser || currentUser.role !== "admin") {
+    return drawLogin();
+  }
 
   const draw = async () => {
     container.innerHTML = `
@@ -13,9 +59,12 @@ export async function renderAdminPage(container, ctx) {
         <div class="page-head">
           <div>
             <h1 class="page-title">${t(ctx.lang, "admin_title")}</h1>
-            <p class="page-sub">Manage presets, approvals, AI generation, categories, customers, assets, logs, QA reports &amp; backups.</p>
+            <p class="page-sub">Signed in as <strong>${esc(currentUser.email)}</strong> • Manage approvals, presets, AI generation &amp; backups.</p>
           </div>
-          <button class="btn btn-primary" id="adm-backup">💾 ${t(ctx.lang, "create_backup")}</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" id="adm-backup">💾 ${t(ctx.lang, "create_backup")}</button>
+            <button class="btn btn-sm" id="adm-logout">Logout</button>
+          </div>
         </div>
 
         <div class="tabs">
@@ -33,6 +82,13 @@ export async function renderAdminPage(container, ctx) {
         <div id="adm-body"><div class="panel-card">Loading...</div></div>
       </div>
     `;
+
+    container.querySelector("#adm-logout").addEventListener("click", async () => {
+      await API.logout();
+      currentUser = null;
+      ctx.toast("Logged out.", "info");
+      drawLogin();
+    });
 
     container.querySelector("#adm-backup").addEventListener("click", async () => {
       try {

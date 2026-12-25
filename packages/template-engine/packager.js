@@ -171,7 +171,7 @@ export function exportTemplateAsJson(template) {
   return { filename: `${template.id}.mgtemplate.json`, sizeBytes: blob.size };
 }
 
-export function exportTemplateAsZip(template) {
+export function exportTemplateAsZip(template, previewDataUrl = null) {
   const result = validateTemplate(template);
   if (!result.valid) {
     throw new Error("Template validation failed: " + result.errors.join(" "));
@@ -179,6 +179,15 @@ export function exportTemplateAsZip(template) {
   const packaged = cloneTemplate(template);
   const files = [];
   const assetManifest = [];
+
+  // Include rendered final design preview image at ZIP root so users immediately see the finished output
+  if (typeof previewDataUrl === "string" && previewDataUrl.startsWith("data:image/")) {
+    const prev = dataUriToBytes(previewDataUrl);
+    if (prev) {
+      files.push({ name: `preview.${prev.ext}`, bytes: prev.bytes });
+      packaged.preview = { ...(packaged.preview || {}), renderedFile: `preview.${prev.ext}` };
+    }
+  }
 
   packaged.layers.forEach((layer) => {
     if ((layer.type === "image" || layer.type === "video") && typeof layer.src === "string" && layer.src.startsWith("data:")) {

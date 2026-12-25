@@ -58,7 +58,8 @@ export function mountEditor(container, initialTemplate, meta, ctx) {
           <button class="btn btn-sm" id="ed-save-tpl" title="Save to Saved Templates">★ Template</button>
           <button class="btn btn-sm" id="ed-submit-approval" title="Send to Admin Dashboard for approval">📨 Submit Approval</button>
           <button class="btn btn-sm btn-accent" id="ed-save">💾 ${t(ctx.lang, "save")}</button>
-          <button class="btn btn-sm" id="ed-exp-png" title="Download rendered design image (PNG)">🖼 PNG</button>
+          <button class="btn btn-sm btn-success" id="ed-exp-png" title="Save rendered design image to Gallery / Downloads">📲 Save PNG</button>
+          <button class="btn btn-sm" id="ed-share" title="Share design image directly (Gallery / WhatsApp / Instagram)">↗ Share</button>
           <button class="btn btn-sm" id="ed-exp-webm" title="Record animated WebM video of this design">🎬 Video</button>
           <button class="btn btn-sm" id="ed-exp-json">${t(ctx.lang, "export_json")}</button>
           <button class="btn btn-sm btn-primary" id="ed-exp-zip">${t(ctx.lang, "export_zip")}</button>
@@ -708,8 +709,37 @@ export function mountEditor(container, initialTemplate, meta, ctx) {
       document.body.appendChild(a);
       a.click();
       setTimeout(() => a.remove(), 300);
-      ctx.toast(`Downloaded ${tpl.id}-design.png (finished design!)`, "success");
+      ctx.toast(`Saved ${tpl.id}-design.png to Downloads / Gallery!`, "success");
     } catch (err) { ctx.toast(err.message, "error"); }
+  });
+
+  container.querySelector("#ed-share").addEventListener("click", async () => {
+    try {
+      const dataUrl = renderCleanDataUrl(currentTimeMs, "image/png");
+      const resp = await fetch(dataUrl);
+      const blob = await resp.blob();
+      const file = new File([blob], `${tpl.id}-design.png`, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: projectTitle || tpl.name?.en || "MotionCraft Design",
+          text: "Created with MotionCraft Builder",
+          files: [file]
+        });
+        ctx.toast("Shared / saved successfully!", "success");
+      } else {
+        // Desktop fallback: download PNG directly
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${tpl.id}-design.png`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 400);
+        ctx.toast("Direct Share unavailable on desktop — saved PNG to Downloads!", "info");
+      }
+    } catch (err) {
+      if (err && err.name !== "AbortError") ctx.toast(`Share failed: ${err.message}`, "error");
+    }
   });
 
   container.querySelector("#ed-exp-webm").addEventListener("click", () => {

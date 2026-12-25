@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anniversary-11-romantic-love-story",
+  "name": {
+    "en": "Romantic Love Story",
+    "hi": "रोमांटिक लव स्टोरी"
+  },
+  "category": "anniversary",
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationMs": 9000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#4a044e",
+      "#831843",
+      "#1e1b4b"
+    ],
+    "angle": 125,
+    "motif": "waves",
+    "motifColor": "#f9a8d4",
+    "motifOpacity": 0.14
+  },
+  "particles": {
+    "enabled": true,
+    "type": "hearts",
+    "color": "#f472b6",
+    "secondaryColor": "#fda4af",
+    "count": 46,
+    "maxLowEndCount": 14,
+    "speed": 0.72,
+    "size": 15,
+    "opacity": 0.78
+  },
+  "layers": [
+    {
+      "id": "txt_kicker",
+      "name": "Chapter Tag",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 108,
+      "width": 760,
+      "height": 52,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "OUR LOVE STORY • हमारी कहानी",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 28,
+      "fontWeight": 600,
+      "color": "#fbcfe8",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 180,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_1",
+      "name": "First Meet",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 240,
+      "y": 355,
+      "width": 290,
+      "height": 300,
+      "rotation": -5,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "First Meet",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 24,
+      "borderColor": "#f9a8d4",
+      "borderWidth": 5,
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 950,
+        "delayMs": 300,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_2",
+      "name": "Favorite Day",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 340,
+      "width": 320,
+      "height": 330,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Together",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "heart",
+      "radius": 20,
+      "borderColor": "#ffffff",
+      "borderWidth": 6,
+      "ambient": "pulse",
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 950,
+        "delayMs": 520,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_3",
+      "name": "Today",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 1040,
+      "y": 355,
+      "width": 290,
+      "height": 300,
+      "rotation": 5,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Forever",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 24,
+      "borderColor": "#f9a8d4",
+      "borderWidth": 5,
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 950,
+        "delayMs": 700,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_y1",
+      "name": "Year 1",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 240,
+      "y": 550,
+      "width": 160,
+      "height": 44,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "2021",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "rgba(236,72,153,0.5)",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 600,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_y2",
+      "name": "Year 2",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 550,
+      "width": 160,
+      "height": 44,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "2023",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "rgba(236,72,153,0.5)",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 800,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_y3",
+      "name": "Year 3",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 1040,
+      "y": 550,
+      "width": 190,
+      "height": 44,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "FOREVER",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "rgba(236,72,153,0.5)",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 1000,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_foot",
+      "name": "Title",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 635,
+      "width": 920,
+      "height": 64,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Happy 5th Anniversary • Meera & Arjun",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 40,
+      "fontWeight": 700,
+      "color": "#fff1f2",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 1100,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#ec4899",
+    "styleTag": "Love Timeline",
+    "thumbnailSeed": 311
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Three-chapter horizontal love story timeline with a pulsing center heart portrait and floating hearts.",
+      "hi": "तीन यादगार फ़ोटो चैप्टर्स और हार्ट शेप फ़ोटो फ्रेम वाली लव स्टोरी।"
+    },
+    "tags": [
+      "anniversary",
+      "romantic",
+      "timeline",
+      "love"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "abf502c0de1f3722"
+  }
+}

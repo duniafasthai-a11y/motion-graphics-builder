@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wedding-08-floral-animation",
+  "name": {
+    "en": "Floral Wedding Animation",
+    "hi": "फ्लोरल वेडिंग एनिमेशन"
+  },
+  "category": "wedding",
+  "aspectRatio": "4:5",
+  "dimensions": {
+    "width": 864,
+    "height": 1080
+  },
+  "durationMs": 8500,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "radial",
+    "colors": [
+      "#fff1f2",
+      "#ffe4e6",
+      "#fecdd3"
+    ],
+    "angle": 180,
+    "motif": "mandala",
+    "motifColor": "#e11d48",
+    "motifOpacity": 0.08
+  },
+  "particles": {
+    "enabled": true,
+    "type": "rose_petals",
+    "color": "#fb7185",
+    "secondaryColor": "#f43f5e",
+    "count": 48,
+    "maxLowEndCount": 16,
+    "speed": 0.65,
+    "size": 14,
+    "opacity": 0.78
+  },
+  "layers": [
+    {
+      "id": "shp_paper",
+      "name": "Ivory Card",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 540,
+      "width": 740,
+      "height": 940,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "rounded_rect",
+      "fill": "rgba(255,255,255,0.86)",
+      "stroke": "#fda4af",
+      "strokeWidth": 4,
+      "radius": 32,
+      "entrance": {
+        "type": "fade",
+        "durationMs": 700,
+        "delayMs": 100,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_fl_tl",
+      "name": "Floral TL",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 110,
+      "y": 120,
+      "width": 175,
+      "height": 175,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "floral_corner",
+      "color": "#f43f5e",
+      "secondaryColor": "#fda4af",
+      "strokeWidth": 3,
+      "ambient": "sway",
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 850,
+        "delayMs": 200,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_fl_br",
+      "name": "Floral BR",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 755,
+      "y": 960,
+      "width": 175,
+      "height": 175,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "floral_corner",
+      "color": "#fb7185",
+      "secondaryColor": "#fecdd3",
+      "strokeWidth": 3,
+      "ambient": "sway",
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 850,
+        "delayMs": 300,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_kicker",
+      "name": "Top Line",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 185,
+      "width": 580,
+      "height": 48,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "SAVE THE DATE • शुभ लग्न",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#be123c",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 300,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_oval",
+      "name": "Floral Portrait",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 420,
+      "width": 380,
+      "height": 380,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Couple Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "circle",
+      "radius": 20,
+      "borderColor": "#fb7185",
+      "borderWidth": 8,
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 950,
+        "delayMs": 420,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_names",
+      "name": "Couple Names",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 680,
+      "width": 660,
+      "height": 88,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Neha & Siddharth",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 56,
+      "fontWeight": 700,
+      "color": "#881337",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 650,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Invite",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 785,
+      "width": 620,
+      "height": 92,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "पुष्पों और आशीर्वाद के संग\nनए जीवन की शुरुआत",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 28,
+      "fontWeight": 600,
+      "color": "#9f1239",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 880,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_date",
+      "name": "Wedding Date",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 895,
+      "width": 480,
+      "height": 54,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "22 MARCH 2027 • PUNE",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "#be123c",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 900,
+        "delayMs": 1100,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#f43f5e",
+    "styleTag": "Pastel Floral",
+    "thumbnailSeed": 208
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Soft blush-rose pastel floral invitation with drifting rose petals and corner botanical clusters.",
+      "hi": "हल्के गुलाबी फूलों और गिरती पंखुड़ियों के साथ खूबसूरत फ्लोरल वेडिंग कार्ड।"
+    },
+    "tags": [
+      "wedding",
+      "floral",
+      "pastel",
+      "romantic"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "5d381fe95e4f62e8"
+  }
+}

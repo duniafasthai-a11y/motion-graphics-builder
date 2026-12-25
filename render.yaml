@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: motioncraft-builder
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MG_HOST
+        value: 0.0.0.0
+      - key: MG_DB_PATH
+        value: /app/backend/data/mgbuilder.db

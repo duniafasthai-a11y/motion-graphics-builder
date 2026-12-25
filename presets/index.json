@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "1.0.0",
+  "count": 20,
+  "presets": [
+    {
+      "id": "birthday-01-golden-celebration",
+      "name": {
+        "en": "Golden Birthday Celebration",
+        "hi": "गोल्डन जन्मदिन उत्सव"
+      },
+      "category": "birthday",
+      "aspectRatio": "16:9",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "durationMs": 8000,
+      "accentColor": "#f5c451",
+      "styleTag": "Luxury Gold",
+      "status": "published",
+      "layoutSignature": "1c029045b4d05047",
+      "path": "presets/birthday/birthday-01-golden-celebration.json",
+      "tags": [
+        "birthday",
+        "gold",
+        "luxury",
+        "hindi"
+      ]
+    },
+    {
+      "id": "birthday-02-3d-photo-reveal",
+      "name": {
+        "en": "3D Birthday Photo Reveal",
+        "hi": "3D जन्मदिन फ़ोटो रिवील"
+      },
+      "category": "birthday",
+      "aspectRatio": "9:16",
+      "dimensions": {
+        "width": 720,
+        "height": 1280
+      },
+      "durationMs": 8000,
+      "accentColor": "#a855f7",
+      "styleTag": "3D Vertical Reel",
+      "status": "published",
+      "layoutSignature": "44f3cbfa018b539e",
+      "path": "presets/birthday/birthday-02-3d-photo-reveal.json",
+      "tags": [
+        "birthday",
+        "3d",
+        "reel",
+        "vertical"
+      ]
+    },
+    {
+      "id": "birthday-03-balloon-confetti",
+      "name": {
+        "en": "Balloon and Confetti Animation",
+        "hi": "गुब्बारे और कॉन्फ़ेटी उत्सव"
+      },
+      "category": "birthday",
+      "aspectRatio": "1:1",
+      "dimensions": {
+        "width": 1080,
+        "height": 1080
+      },
+      "durationMs": 7500,
+      "accentColor": "#38bdf8",
+      "styleTag": "Party Confetti",
+      "status": "published",
+      "layoutSignature": "c0e051ad0853639f",
+      "path": "presets/birthday/birthday-03-balloon-confetti.json",
+      "tags": [
+        "birthday",
+        "balloon",
+        "confetti",
+        "square"
+      ]
+    },
+    {
+      "id": "birthday-04-neon-wishes",
+      "name": {
+        "en": "Neon Birthday Wishes",
+        "hi": "नियॉन जन्मदिन शुभकामनाएँ"
+      },
+      "category": "birthday",
+      "aspectRatio": "16:9",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "durationMs": 7000,
+      "accentColor": "#ec4899",
+      "styleTag": "Cyber Neon",
+      "status": "published",
+      "layoutSignature": "59e9955c06789516",
+      "path": "presets/birthday/birthday-04-neon-wishes.json",
+      "tags": [
+        "birthday",
+        "neon",
+        "modern",
+        "party"
+      ]
+    },
+    {
+      "id": "birthday-05-kids-cartoon",
+      "name": {
+        "en": "Kids Cartoon Birthday",
+        "hi": "बच्चों का कार्टून जन्मदिन"
+      },
+      "category": "birthday",
+      "aspectRatio": "4:5",
+      "dimensions": {
+        "width": 864,
+        "height": 1080
+      },
+      "durationMs": 8000,
+      "accentColor": "#fb7185",
+      "styleTag": "Playful Kids",
+      "status": "published",
+      "layoutSignature": "68b0ba0a061a1707",
+      "path": "presets/birthday/birthday-05-kids-cartoon.json",
+      "tags": [
+        "birthday",
+        "kids",
+        "cartoon",
+        "colorful"
+      ]
+    },
+    {
+      "id": "wedding-06-royal-indian-wedding",
+      "name": {
+        "en": "Royal Indian Wedding",
+        "hi": "शाही भारतीय विवाह निमंत्रण"
+      },
+      "category": "wedding",
+      "aspectRatio": "16:9",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "durationMs": 10000,
+      "accentColor": "#f5c451",
+      "styleTag": "Royal Heritage",
+      "status": "published",
+      "layoutSignature": "fe05adb4b6e89ad4",
+      "path": "presets/wedding/wedding-06-royal-indian-wedding.json",
+      "tags": [
+        "wedding",
+        "indian",
+        "royal",
+        "hindi",
+        "reference"
+      ]
+    },
+    {
+      "id": "wedding-07-cinematic-invitation",
+      "name": {
+        "en": "Cinematic Wedding Invitation",
+        "hi": "सिनेमैटिक विवाह निमंत्रण"
+      },
+      "category": "wedding",
+      "aspectRatio": "16:9",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "durationMs": 9000,
+      "accentColor": "#e2e8f0",
+      "styleTag": "Cinema Widescreen",
+      "status": "published",
+      "layoutSignature": "967e30625687c6f8",
+      "path": "presets/wedding/wedding-07-cinematic-invitation.json",
+      "tags": [
+        "wedding",
+        "cinematic",
+        "minimal",
+        "widescreen"
+      ]
+    },
+    {
+      "id": "wedding-08-floral-animation",
+      "name": {
+        "en": "Floral Wedding Animation",
+        "hi": "फ्लोरल वेडिंग एनिमेशन"
+      },
+      "category": "wedding",
+      "aspectRatio": "4:5",
+      "dimensions": {
+        "width": 864,
+        "height": 1080
+      },
+      "durationMs": 8500,
+      "accentColor": "#f43f5e",
+      "styleTag": "Pastel Floral",
+      "status": "published",
+      "layoutSignature": "5d381fe95e4f62e8",
+      "path": "presets/wedding/wedding-08-floral-animation.json",
+      "tags": [
+        "wedding",
+        "floral",
+        "pastel",
+        "romantic"
+      ]
+    },
+    {
+      "id": "wedding-09-bride-groom-reveal",
+      "name": {
+        "en": "Bride and Groom Photo Reveal",
+        "hi": "वर-वधू फ़ोटो रिवील"
+      },
+      "category": "wedding",
+      "aspectRatio": "9:16",
+      "dimensions": {
+        "width": 720,
+        "height": 1280
+      },
+      "durationMs": 8500,
+      "accentColor": "#10b981",
+      "styleTag": "Emerald Dual Reveal",
+      "status": "published",
+      "layoutSignature": "d18d63c3923d4ae4",
+      "path": "presets/wedding/wedding-09-bride-groom-reveal.json",
+      "tags": [
+        "wedding",
+        "bride-groom",
+        "emerald",
+        "vertical"
+      ]
+    },
+    {
+      "id": "wedding-10-luxury-golden",
+      "name": {
+        "en": "Luxury Golden Wedding",
+        "hi": "लक्ज़री गोल्डन विवाह"
+      },
+      "category": "wedding",
+      "aspectRatio": "1:1",
+      "dimensions": {
+        "width": 1080,
+        "height": 1080
+      },
+      "durationMs": 9000,
+      "accentColor": "#f59e0b",
+      "styleTag": "Obsidian Gold Crest",
+      "status": "published",
+      "layoutSignature": "88d87e53a6ddeb03",
+      "path": "presets/wedding/wedding-10-luxury-golden.json",
+      "tags": [
+        "wedding",
+        "luxury",
+        "monogram",
+        "gold"
+      ]
+    },
+    {
+      "id": "anniversary-11-romantic-love-story",
+      "name": {
+        "en": "Romantic Love Story",
+        "hi": "रोमांटिक लव स्टोरी"
+      },
+      "category": "anniversary",
+      "aspectRatio": "16:9",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "durationMs": 9000,
+      "accentColor": "#ec4899",
+      "styleTag": "Love Timeline",
+      "status": "published",
+      "layoutSignature": "abf502c0de1f3722",
+      "path": "presets/anniversary/anniversary-11-romantic-love-story.json",
+      "tags": [
+        "anniversary",
+        "romantic",
+        "timeline",
+        "love"
+      ]
+    },
+    {
+      "id": "anniversary-12-diamond-ring",
+      "name": {
+        "en": "Diamond Ring Animation",
+        "hi": "डायमंड रिंग सगाई एनिमेशन"
+      },
+      "category": "anniversary",
+      "aspectRatio": "1:1",
+      "dimensions": {
+        "width": 1080,
+        "height": 1080
+      },
+      "durationMs": 8000,
+      "accentColor": "#38bdf8",
+      "styleTag": "Crystal Diamond",
+      "status": "published",
+      "layoutSignature": "746e8d1c703ba99c",
+      "path": "presets/anniversary/anniversary-12-diamond-ring.json",
+      "tags": [
+        "engagement",
+        "diamond",
+        "ring",
+        "sparkle"
+      ]
+    },
+    {
+      "id": "anniversary-13-heart-rose",
+      "name": {
+        "en": "Heart and Rose Celebration",
+        "hi": "दिल और गुलाब उत्सव"
+      },
+      "category": "anniversary",
+      "aspectRatio": "9:16",
+      "dimensions": {
+        "width": 720,
+        "height": 1280
+      },
+      "durationMs": 8500,
+      "accentColor": "#f43f5e",
+      "styleTag": "Velvet Rose",
+      "status": "published",
+      "layoutSignature": "aee2fb73f4302991",
+      "path": "presets/anniversary/anniversary-13-heart-rose.json",
+      "tags": [
+        "anniversary",
+        "heart",
+        "rose",
+        "vertical"
+      ]
+    },
+    {
+      "id": "anniversary-14-memories-collage",
+      "name": {
+        "en": "Anniversary Memories",
+        "hi": "सालगिरह की यादें"
+      },
+      "category": "anniversary",
+      "aspectRatio": "4:5",
+      "dimensions": {
+        "width": 864,
+        "height": 1080
+      },
+      "durationMs": 8500,
+      "accentColor": "#d97706",
+      "styleTag": "Warm Scrapbook",
+      "status": "published",
+      "layoutSignature": "ac7064a26400608e",
+      "path": "presets/anniversary/anniversary-14-memories-collage.json",
+      "tags": [
+        "anniversary",
+        "memories",
+        "collage",
+        "warm"
+      ]
+    },
+    {
+      "id": "anniversary-15-luxury-engagement",
+      "name": {
+        "en": "Luxury Engagement Invitation",
+        "hi": "लक्ज़री सगाई निमंत्रण"
+      },
+      "category": "anniversary",
+      "aspectRatio": "16:9",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "durationMs": 9000,
+      "accentColor": "#c084fc",
+      "styleTag": "Royal Indigo Arch",
+      "status": "published",
+      "layoutSignature": "8a0c355ec0ab5e08",
+      "path": "presets/anniversary/anniversary-15-luxury-engagement.json",
+      "tags": [
+        "engagement",
+        "luxury",
+        "invitation",
+        "arch"
+      ]
+    },
+    {
+      "id": "picnic-16-cinematic-travel",
+      "name": {
+        "en": "Cinematic Travel Memories",
+        "hi": "सिनेमैटिक ट्रैवल मेमोरीज़"
+      },
+      "category": "picnic",
+      "aspectRatio": "16:9",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "durationMs": 8500,
+      "accentColor": "#0ea5e9",
+      "styleTag": "Film Reel Travel",
+      "status": "published",
+      "layoutSignature": "75e6a67d78f9bc86",
+      "path": "presets/picnic/picnic-16-cinematic-travel.json",
+      "tags": [
+        "travel",
+        "cinematic",
+        "filmstrip",
+        "mountains"
+      ]
+    },
+    {
+      "id": "picnic-17-adventure-collage",
+      "name": {
+        "en": "Adventure Photo Collage",
+        "hi": "एडवेंचर फ़ोटो कोलाज"
+      },
+      "category": "picnic",
+      "aspectRatio": "1:1",
+      "dimensions": {
+        "width": 1080,
+        "height": 1080
+      },
+      "durationMs": 8000,
+      "accentColor": "#22c55e",
+      "styleTag": "Forest Explorer",
+      "status": "published",
+      "layoutSignature": "a9bc2f1f2dd72115",
+      "path": "presets/picnic/picnic-17-adventure-collage.json",
+      "tags": [
+        "travel",
+        "adventure",
+        "mountains",
+        "collage"
+      ]
+    },
+    {
+      "id": "picnic-18-family-picnic",
+      "name": {
+        "en": "Family Picnic Animation",
+        "hi": "फ़ैमिली पिकनिक एनिमेशन"
+      },
+      "category": "picnic",
+      "aspectRatio": "4:5",
+      "dimensions": {
+        "width": 864,
+        "height": 1080
+      },
+      "durationMs": 7500,
+      "accentColor": "#ea580c",
+      "styleTag": "Sunny Family",
+      "status": "published",
+      "layoutSignature": "2cf218319c044004",
+      "path": "presets/picnic/picnic-18-family-picnic.json",
+      "tags": [
+        "picnic",
+        "family",
+        "sunny",
+        "outdoor"
+      ]
+    },
+    {
+      "id": "picnic-19-polaroid-memories",
+      "name": {
+        "en": "Polaroid Photo Memories",
+        "hi": "पोलरॉइड फ़ोटो मेमोरीज़"
+      },
+      "category": "picnic",
+      "aspectRatio": "9:16",
+      "dimensions": {
+        "width": 720,
+        "height": 1280
+      },
+      "durationMs": 8000,
+      "accentColor": "#f59e0b",
+      "styleTag": "Vintage Polaroid",
+      "status": "published",
+      "layoutSignature": "4c69fc40a92b212b",
+      "path": "presets/picnic/picnic-19-polaroid-memories.json",
+      "tags": [
+        "travel",
+        "polaroid",
+        "vintage",
+        "vertical"
+      ]
+    },
+    {
+      "id": "picnic-20-3d-travel-gallery",
+      "name": {
+        "en": "3D Travel Photo Gallery",
+        "hi": "3D ट्रैवल फ़ोटो गैलरी"
+      },
+      "category": "picnic",
+      "aspectRatio": "16:9",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "durationMs": 9000,
+      "accentColor": "#38bdf8",
+      "styleTag": "3D Carousel Gallery",
+      "status": "published",
+      "layoutSignature": "e09f7a02dd02aaf3",
+      "path": "presets/picnic/picnic-20-3d-travel-gallery.json",
+      "tags": [
+        "travel",
+        "3d",
+        "gallery",
+        "carousel"
+      ]
+    }
+  ]
+}

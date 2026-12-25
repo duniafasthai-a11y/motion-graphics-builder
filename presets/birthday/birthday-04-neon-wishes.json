@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "birthday-04-neon-wishes",
+  "name": {
+    "en": "Neon Birthday Wishes",
+    "hi": "नियॉन जन्मदिन शुभकामनाएँ"
+  },
+  "category": "birthday",
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationMs": 7000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#090315",
+      "#140529",
+      "#050714"
+    ],
+    "angle": 90,
+    "motif": "grid",
+    "motifColor": "#ec4899",
+    "motifOpacity": 0.17
+  },
+  "particles": {
+    "enabled": true,
+    "type": "stars",
+    "color": "#22d3ee",
+    "secondaryColor": "#f472b6",
+    "count": 55,
+    "maxLowEndCount": 18,
+    "speed": 0.95,
+    "size": 10,
+    "opacity": 0.92
+  },
+  "layers": [
+    {
+      "id": "orn_neon",
+      "name": "Neon Frame",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 360,
+      "width": 1140,
+      "height": 580,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "neon_frame",
+      "color": "#22d3ee",
+      "secondaryColor": "#f472b6",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "zoomOut",
+        "durationMs": 850,
+        "delayMs": 100,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_glow",
+      "name": "Neon Title",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 370,
+      "y": 290,
+      "width": 500,
+      "height": 230,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "HAPPY\nBIRTHDAY",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 82,
+      "fontWeight": 900,
+      "color": "#f472b6",
+      "align": "left",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "#ec4899",
+        "blur": 28,
+        "offsetY": 0
+      },
+      "entrance": {
+        "type": "slideRight",
+        "durationMs": 900,
+        "delayMs": 250,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_name",
+      "name": "Neon Name",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 370,
+      "y": 465,
+      "width": 500,
+      "height": 74,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "KABIR • LEVEL 22",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 36,
+      "fontWeight": 800,
+      "color": "#22d3ee",
+      "align": "left",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "#06b6d4",
+        "blur": 18,
+        "offsetY": 0
+      },
+      "entrance": {
+        "type": "typewriter",
+        "durationMs": 1200,
+        "delayMs": 600,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Tag",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 370,
+      "y": 545,
+      "width": 500,
+      "height": 62,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "पार्टी शुरू होने वाली है! 🔥",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 28,
+      "fontWeight": 600,
+      "color": "#f8fafc",
+      "align": "left",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 1050,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_diamond",
+      "name": "Diamond Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 910,
+      "y": 360,
+      "width": 360,
+      "height": 360,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Add Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "diamond",
+      "radius": 20,
+      "borderColor": "#22d3ee",
+      "borderWidth": 6,
+      "ambient": "pulse",
+      "entrance": {
+        "type": "rotateIn",
+        "durationMs": 950,
+        "delayMs": 400,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#ec4899",
+    "styleTag": "Cyber Neon",
+    "thumbnailSeed": 104
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Electric synthwave neon grid layout with glowing cyan/magenta typography and diamond photo mask.",
+      "hi": "नियॉन ग्रिड, चमकते टेक्स्ट और डायमंड फ़ोटो फ्रेम वाला मॉडर्न बर्थडे टेम्पलेट।"
+    },
+    "tags": [
+      "birthday",
+      "neon",
+      "modern",
+      "party"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "59e9955c06789516"
+  }
+}

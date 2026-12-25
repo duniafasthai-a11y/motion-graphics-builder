@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anniversary-12-diamond-ring",
+  "name": {
+    "en": "Diamond Ring Animation",
+    "hi": "डायमंड रिंग सगाई एनिमेशन"
+  },
+  "category": "anniversary",
+  "aspectRatio": "1:1",
+  "dimensions": {
+    "width": 1080,
+    "height": 1080
+  },
+  "durationMs": 8000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "radial",
+    "colors": [
+      "#0c4a6e",
+      "#1e1b4b",
+      "#020617"
+    ],
+    "angle": 180,
+    "motif": "halftone",
+    "motifColor": "#bae6fd",
+    "motifOpacity": 0.14
+  },
+  "particles": {
+    "enabled": true,
+    "type": "diamonds",
+    "color": "#e0f2fe",
+    "secondaryColor": "#7dd3fc",
+    "count": 52,
+    "maxLowEndCount": 16,
+    "speed": 0.78,
+    "size": 12,
+    "opacity": 0.88
+  },
+  "layers": [
+    {
+      "id": "shp_halo",
+      "name": "Diamond Halo",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 395,
+      "width": 360,
+      "height": 360,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 0.65,
+      "shapeType": "ring",
+      "fill": "none",
+      "stroke": "#7dd3fc",
+      "strokeWidth": 4,
+      "radius": 18,
+      "ambient": "pulse",
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 700,
+        "delayMs": 150,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_ring",
+      "name": "Diamond Ring",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 395,
+      "width": 290,
+      "height": 290,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "diamond_ring",
+      "color": "#f8fafc",
+      "secondaryColor": "#38bdf8",
+      "strokeWidth": 3,
+      "ambient": "float",
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 1100,
+        "delayMs": 300,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_top",
+      "name": "Announcement",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 645,
+      "width": 860,
+      "height": 68,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "SHE SAID YES! • सगाई मुबारक",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 42,
+      "fontWeight": 800,
+      "color": "#bae6fd",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 620,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_names",
+      "name": "Couple Names",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 745,
+      "width": 760,
+      "height": 92,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Riya  &  Kabir",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 64,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 900,
+        "delayMs": 820,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "shp_line",
+      "name": "Accent Line",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 818,
+      "width": 360,
+      "height": 3,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "line",
+      "fill": "none",
+      "stroke": "#38bdf8",
+      "strokeWidth": 3,
+      "radius": 18,
+      "entrance": {
+        "type": "curtainReveal",
+        "durationMs": 700,
+        "delayMs": 960,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_date",
+      "name": "Date & Place",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 895,
+      "width": 680,
+      "height": 56,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "15 MARCH 2027 • RING CEREMONY",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 26,
+      "fontWeight": 700,
+      "color": "#e0f2fe",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 1100,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#38bdf8",
+    "styleTag": "Crystal Diamond",
+    "thumbnailSeed": 312
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Sapphire-midnight diamond ring centerpiece with sparkling diamond particles and crystal halo.",
+      "hi": "सगाई समारोह के लिए चमकते डायमंड रिंग और सफ़ायर ब्लू थीम।"
+    },
+    "tags": [
+      "engagement",
+      "diamond",
+      "ring",
+      "sparkle"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "746e8d1c703ba99c"
+  }
+}

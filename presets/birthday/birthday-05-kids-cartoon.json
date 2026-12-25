@@ -1,0 +1,363 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "birthday-05-kids-cartoon",
+  "name": {
+    "en": "Kids Cartoon Birthday",
+    "hi": "बच्चों का कार्टून जन्मदिन"
+  },
+  "category": "birthday",
+  "aspectRatio": "4:5",
+  "dimensions": {
+    "width": 864,
+    "height": 1080
+  },
+  "durationMs": 8000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "radial",
+    "colors": [
+      "#fef08a",
+      "#fdba74",
+      "#fb7185"
+    ],
+    "angle": 180,
+    "motif": "halftone",
+    "motifColor": "#ffffff",
+    "motifOpacity": 0.25
+  },
+  "particles": {
+    "enabled": true,
+    "type": "bubbles",
+    "color": "#ffffff",
+    "secondaryColor": "#fde047",
+    "count": 48,
+    "maxLowEndCount": 16,
+    "speed": 0.9,
+    "size": 16,
+    "opacity": 0.8
+  },
+  "layers": [
+    {
+      "id": "shp_card",
+      "name": "Sticker Card",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 555,
+      "width": 720,
+      "height": 820,
+      "rotation": -2,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "rounded_rect",
+      "fill": "#ffffff",
+      "stroke": "#0284c7",
+      "strokeWidth": 8,
+      "radius": 42,
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 700,
+        "delayMs": 100,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_star1",
+      "name": "Left Star",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 140,
+      "y": 210,
+      "width": 120,
+      "height": 120,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "starburst",
+      "color": "#facc15",
+      "secondaryColor": "#ffffff",
+      "strokeWidth": 3,
+      "ambient": "spin",
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 850,
+        "delayMs": 300,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_star2",
+      "name": "Right Star",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 725,
+      "y": 225,
+      "width": 100,
+      "height": 100,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "starburst",
+      "color": "#22c55e",
+      "secondaryColor": "#ffffff",
+      "strokeWidth": 3,
+      "ambient": "spin",
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 850,
+        "delayMs": 450,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_age",
+      "name": "Age Badge",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 160,
+      "y": 410,
+      "width": 145,
+      "height": 145,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "5th!",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 50,
+      "fontWeight": 900,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "#ef4444",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "ambient": "pulse",
+      "entrance": {
+        "type": "riseBounce",
+        "durationMs": 900,
+        "delayMs": 600,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_kid",
+      "name": "Child Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 470,
+      "width": 420,
+      "height": 390,
+      "rotation": 2,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Cute Photo Here",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 36,
+      "borderColor": "#f59e0b",
+      "borderWidth": 9,
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 950,
+        "delayMs": 350,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_head",
+      "name": "Kids Title",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 745,
+      "width": 650,
+      "height": 88,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "SUPER BIRTHDAY!",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 54,
+      "fontWeight": 900,
+      "color": "#0284c7",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 900,
+        "delayMs": 650,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_name",
+      "name": "Kid Name",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 828,
+      "width": 620,
+      "height": 68,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Little Champ: Viaan",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 38,
+      "fontWeight": 800,
+      "color": "#e11d48",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 850,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Invite",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 905,
+      "width": 640,
+      "height": 58,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "आओ मिलकर केक काटें और खूब खेलें! 🎂",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 26,
+      "fontWeight": 700,
+      "color": "#334155",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 1050,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#fb7185",
+    "styleTag": "Playful Kids",
+    "thumbnailSeed": 105
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Cheerful comic-sticker kids birthday invite with halftone dots, spinning starbursts, and floating bubbles.",
+      "hi": "बच्चों के लिए मज़ेदार रंगीन स्टिकर स्टाइल बर्थडे इनविटेशन।"
+    },
+    "tags": [
+      "birthday",
+      "kids",
+      "cartoon",
+      "colorful"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "68b0ba0a061a1707"
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "birthday-02-3d-photo-reveal",
+  "name": {
+    "en": "3D Birthday Photo Reveal",
+    "hi": "3D जन्मदिन फ़ोटो रिवील"
+  },
+  "category": "birthday",
+  "aspectRatio": "9:16",
+  "dimensions": {
+    "width": 720,
+    "height": 1280
+  },
+  "durationMs": 8000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#1e1b4b",
+      "#4c1d95",
+      "#0f172a"
+    ],
+    "angle": 160,
+    "motif": "diamonds",
+    "motifColor": "#a78bfa",
+    "motifOpacity": 0.14
+  },
+  "particles": {
+    "enabled": true,
+    "type": "sparkles",
+    "color": "#e879f9",
+    "secondaryColor": "#38bdf8",
+    "count": 50,
+    "maxLowEndCount": 16,
+    "speed": 1.1,
+    "size": 11,
+    "opacity": 0.9
+  },
+  "layers": [
+    {
+      "id": "shp_back1",
+      "name": "3D Depth Card A",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 520,
+      "width": 470,
+      "height": 540,
+      "rotation": -9,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "rounded_rect",
+      "fill": "rgba(168,85,247,0.28)",
+      "stroke": "#c084fc",
+      "strokeWidth": 2,
+      "radius": 18,
+      "entrance": {
+        "type": "rotateIn",
+        "durationMs": 700,
+        "delayMs": 150,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 150,
+          "rotation": -25,
+          "scaleX": 0.6,
+          "scaleY": 0.6
+        },
+        {
+          "timeMs": 1400,
+          "rotation": -9,
+          "scaleX": 1,
+          "scaleY": 1,
+          "easing": "easeOutBack"
+        }
+      ]
+    },
+    {
+      "id": "shp_back2",
+      "name": "3D Depth Card B",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 520,
+      "width": 470,
+      "height": 540,
+      "rotation": 8,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "rounded_rect",
+      "fill": "rgba(56,189,248,0.22)",
+      "stroke": "#38bdf8",
+      "strokeWidth": 2,
+      "radius": 18,
+      "entrance": {
+        "type": "rotateIn",
+        "durationMs": 700,
+        "delayMs": 280,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 280,
+          "rotation": 28,
+          "scaleX": 0.6,
+          "scaleY": 0.6
+        },
+        {
+          "timeMs": 1600,
+          "rotation": 8,
+          "scaleX": 1,
+          "scaleY": 1,
+          "easing": "easeOutBack"
+        }
+      ]
+    },
+    {
+      "id": "img_main",
+      "name": "Hero Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 520,
+      "width": 430,
+      "height": 500,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Add Portrait Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 28,
+      "borderColor": "#ffffff",
+      "borderWidth": 6,
+      "ambient": "float",
+      "entrance": {
+        "type": "flipX",
+        "durationMs": 950,
+        "delayMs": 500,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 500,
+          "scaleX": 0.1,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1500,
+          "scaleX": 1.0,
+          "opacity": 1,
+          "easing": "easeOutBack"
+        },
+        {
+          "timeMs": 4800,
+          "y": 505,
+          "rotation": 2
+        },
+        {
+          "timeMs": 7500,
+          "y": 520,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "txt_top",
+      "name": "Top Greeting",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 145,
+      "width": 580,
+      "height": 64,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "IT'S YOUR DAY!",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 32,
+      "fontWeight": 800,
+      "color": "#38bdf8",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 200,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_title",
+      "name": "Headline",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 895,
+      "width": 620,
+      "height": 100,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Happy Birthday",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 64,
+      "fontWeight": 900,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 900,
+        "delayMs": 700,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Subtitle",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 985,
+      "width": 620,
+      "height": 74,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "जन्मदिन की हार्दिक शुभकामनाएँ ✨",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 32,
+      "fontWeight": 600,
+      "color": "#f0abfc",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "typewriter",
+        "durationMs": 1300,
+        "delayMs": 950,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_person",
+      "name": "Name Badge",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 1095,
+      "width": 390,
+      "height": 66,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "PRIYA • 2026",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 30,
+      "fontWeight": 700,
+      "color": "#0f172a",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "#f8fafc",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "riseBounce",
+        "durationMs": 900,
+        "delayMs": 1250,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#a855f7",
+    "styleTag": "3D Vertical Reel",
+    "thumbnailSeed": 102
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Vertical 9:16 layered card flip reveal built for Reels and WhatsApp Status.",
+      "hi": "रील्स और व्हाट्सऐप स्टेटस के लिए 3D कार्ड फ़्लिप जन्मदिन टेम्पलेट।"
+    },
+    "tags": [
+      "birthday",
+      "3d",
+      "reel",
+      "vertical"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "44f3cbfa018b539e"
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wedding-09-bride-groom-reveal",
+  "name": {
+    "en": "Bride and Groom Photo Reveal",
+    "hi": "वर-वधू फ़ोटो रिवील"
+  },
+  "category": "wedding",
+  "aspectRatio": "9:16",
+  "dimensions": {
+    "width": 720,
+    "height": 1280
+  },
+  "durationMs": 8500,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#064e3b",
+      "#065f46",
+      "#022c22"
+    ],
+    "angle": 160,
+    "motif": "diamonds",
+    "motifColor": "#fbbf24",
+    "motifOpacity": 0.1
+  },
+  "particles": {
+    "enabled": true,
+    "type": "golden_dust",
+    "color": "#fcd34d",
+    "secondaryColor": "#a7f3d0",
+    "count": 50,
+    "maxLowEndCount": 16,
+    "speed": 0.7,
+    "size": 10,
+    "opacity": 0.85
+  },
+  "layers": [
+    {
+      "id": "orn_top",
+      "name": "Top Crown",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 120,
+      "width": 120,
+      "height": 82,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "lotus",
+      "color": "#fbbf24",
+      "secondaryColor": "#fef3c7",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 850,
+        "delayMs": 150,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_head",
+      "name": "Title",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 210,
+      "width": 620,
+      "height": 68,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "दो दिलों का मिलन",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 42,
+      "fontWeight": 800,
+      "color": "#fde68a",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 250,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_bride",
+      "name": "Bride Card",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 445,
+      "width": 420,
+      "height": 310,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Bride Photo (वधू)",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 26,
+      "borderColor": "#fbbf24",
+      "borderWidth": 6,
+      "entrance": {
+        "type": "slideRight",
+        "durationMs": 950,
+        "delayMs": 400,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 400,
+          "x": 120,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1400,
+          "x": 360,
+          "opacity": 1,
+          "easing": "easeOutBack"
+        }
+      ]
+    },
+    {
+      "id": "txt_amp",
+      "name": "Ampersand",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 635,
+      "width": 110,
+      "height": 90,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "&",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 68,
+      "fontWeight": 700,
+      "color": "#fbbf24",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "ambient": "pulse",
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 900,
+        "delayMs": 650,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_groom",
+      "name": "Groom Card",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 825,
+      "width": 420,
+      "height": 310,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Groom Photo (वर)",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 26,
+      "borderColor": "#fbbf24",
+      "borderWidth": 6,
+      "entrance": {
+        "type": "slideLeft",
+        "durationMs": 950,
+        "delayMs": 550,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 550,
+          "x": 600,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1550,
+          "x": 360,
+          "opacity": 1,
+          "easing": "easeOutBack"
+        }
+      ]
+    },
+    {
+      "id": "txt_names",
+      "name": "Names Footer",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 1055,
+      "width": 620,
+      "height": 74,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "KAVYA  &  VIKRAM",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 44,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 950,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_date",
+      "name": "Date",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 1135,
+      "width": 580,
+      "height": 48,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "09 DECEMBER 2026 • LUCKNOW",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#a7f3d0",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 1150,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#10b981",
+    "styleTag": "Emerald Dual Reveal",
+    "thumbnailSeed": 209
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Emerald-and-gold vertical split photo reveal sliding Bride and Groom cards toward the golden ampersand.",
+      "hi": "एमरल्ड ग्रीन और गोल्डन थीम में वर-वधू की फ़ोटो का शानदार वर्टिकल रिवील।"
+    },
+    "tags": [
+      "wedding",
+      "bride-groom",
+      "emerald",
+      "vertical"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "d18d63c3923d4ae4"
+  }
+}

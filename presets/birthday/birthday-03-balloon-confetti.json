@@ -1,0 +1,382 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "birthday-03-balloon-confetti",
+  "name": {
+    "en": "Balloon and Confetti Animation",
+    "hi": "गुब्बारे और कॉन्फ़ेटी उत्सव"
+  },
+  "category": "birthday",
+  "aspectRatio": "1:1",
+  "dimensions": {
+    "width": 1080,
+    "height": 1080
+  },
+  "durationMs": 7500,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#0ea5e9",
+      "#2563eb",
+      "#1e3a8a"
+    ],
+    "angle": 120,
+    "motif": "bokeh",
+    "motifColor": "#e0f2fe",
+    "motifOpacity": 0.16
+  },
+  "particles": {
+    "enabled": true,
+    "type": "confetti",
+    "color": "#facc15",
+    "secondaryColor": "#fb7185",
+    "count": 85,
+    "maxLowEndCount": 24,
+    "speed": 1.25,
+    "size": 12,
+    "opacity": 0.92
+  },
+  "layers": [
+    {
+      "id": "orn_bunting",
+      "name": "Party Garland",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 125,
+      "width": 980,
+      "height": 130,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "garland",
+      "color": "#fb7185",
+      "secondaryColor": "#facc15",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 850,
+        "delayMs": 100,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_bal1",
+      "name": "Left Balloon",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 155,
+      "y": 420,
+      "width": 160,
+      "height": 220,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "balloon",
+      "color": "#f43f5e",
+      "secondaryColor": "#ffffff",
+      "strokeWidth": 3,
+      "ambient": "float",
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 850,
+        "delayMs": 200,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 0,
+          "y": 820
+        },
+        {
+          "timeMs": 1800,
+          "y": 420,
+          "easing": "easeOutBack"
+        },
+        {
+          "timeMs": 7500,
+          "y": 350
+        }
+      ]
+    },
+    {
+      "id": "orn_bal2",
+      "name": "Right Balloon",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 925,
+      "y": 390,
+      "width": 170,
+      "height": 230,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "balloon",
+      "color": "#facc15",
+      "secondaryColor": "#ffffff",
+      "strokeWidth": 3,
+      "ambient": "float",
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 850,
+        "delayMs": 350,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 0,
+          "y": 860
+        },
+        {
+          "timeMs": 2000,
+          "y": 390,
+          "easing": "easeOutBack"
+        },
+        {
+          "timeMs": 7500,
+          "y": 325
+        }
+      ]
+    },
+    {
+      "id": "orn_bal3",
+      "name": "Top Right Balloon",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 845,
+      "y": 650,
+      "width": 130,
+      "height": 180,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "balloon",
+      "color": "#4ade80",
+      "secondaryColor": "#ffffff",
+      "strokeWidth": 3,
+      "ambient": "sway",
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 850,
+        "delayMs": 500,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_circle",
+      "name": "Circular Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 455,
+      "width": 390,
+      "height": 390,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Square / Selfie",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "circle",
+      "radius": 20,
+      "borderColor": "#fde047",
+      "borderWidth": 10,
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 950,
+        "delayMs": 400,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_big",
+      "name": "Main Wish",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 745,
+      "width": 860,
+      "height": 88,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "HIP HIP HOORAY!",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 58,
+      "fontWeight": 900,
+      "color": "#fde047",
+      "align": "center",
+      "lineHeight": 1.28,
+      "stroke": "#1e3a8a",
+      "strokeWidth": 6,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 900,
+        "delayMs": 700,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_sub",
+      "name": "Birthday Name",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 835,
+      "width": 820,
+      "height": 74,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Happy Birthday Rohan",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 44,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "riseBounce",
+        "durationMs": 900,
+        "delayMs": 900,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Line",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 920,
+      "width": 760,
+      "height": 62,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "खूब मस्ती और ढेर सारा प्यार 🎉",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 32,
+      "fontWeight": 600,
+      "color": "#e0f2fe",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 1100,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#38bdf8",
+    "styleTag": "Party Confetti",
+    "thumbnailSeed": 103
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Bright sky-blue square celebration with floating vector balloons, bunting garland, and confetti.",
+      "hi": "तैरते गुब्बारों, झंडियों और रंगीन कॉन्फ़ेटी के साथ खुशियों भरा जन्मदिन कार्ड।"
+    },
+    "tags": [
+      "birthday",
+      "balloon",
+      "confetti",
+      "square"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "c0e051ad0853639f"
+  }
+}

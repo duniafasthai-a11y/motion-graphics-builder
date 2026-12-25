@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets & Environment
+.env
+*.env.local
+
+# Local runtime artifacts
+dist/
+backups/*.zip
+assets/uploads/*
+backend/data/*.db-journal
+backend/data/*.db-wal
+
+# Node / Mobile builds
+node_modules/
+apps/mobile/android/
+apps/mobile/dist/
+
+# OS files
+.DS_Store
+Thumbs.db

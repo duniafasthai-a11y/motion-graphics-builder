@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wedding-07-cinematic-invitation",
+  "name": {
+    "en": "Cinematic Wedding Invitation",
+    "hi": "सिनेमैटिक विवाह निमंत्रण"
+  },
+  "category": "wedding",
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationMs": 9000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#0f172a",
+      "#1e293b",
+      "#090d16"
+    ],
+    "angle": 120,
+    "motif": "waves",
+    "motifColor": "#cbd5e1",
+    "motifOpacity": 0.08
+  },
+  "particles": {
+    "enabled": true,
+    "type": "bokeh",
+    "color": "#fef3c7",
+    "secondaryColor": "#94a3b8",
+    "count": 40,
+    "maxLowEndCount": 14,
+    "speed": 0.55,
+    "size": 15,
+    "opacity": 0.35
+  },
+  "layers": [
+    {
+      "id": "shp_bar_top",
+      "name": "Letterbox Top",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 42,
+      "width": 1280,
+      "height": 84,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "rect",
+      "fill": "#020617",
+      "radius": 18,
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 700,
+        "delayMs": 0,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "shp_bar_bot",
+      "name": "Letterbox Bottom",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 678,
+      "width": 1280,
+      "height": 84,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "rect",
+      "fill": "#020617",
+      "radius": 18,
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 700,
+        "delayMs": 0,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_cin",
+      "name": "Wide Couple Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 345,
+      "width": 960,
+      "height": 440,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 0.82,
+      "src": "",
+      "placeholderLabel": "Wide Couple Portrait",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rect",
+      "radius": 20,
+      "borderColor": "#e2e8f0",
+      "borderWidth": 2,
+      "entrance": {
+        "type": "zoomOut",
+        "durationMs": 1600,
+        "delayMs": 150,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 0,
+          "scaleX": 1.12,
+          "scaleY": 1.12
+        },
+        {
+          "timeMs": 9000,
+          "scaleX": 1.0,
+          "scaleY": 1.0
+        }
+      ]
+    },
+    {
+      "id": "shp_scrim",
+      "name": "Cinema Tint",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 345,
+      "width": 960,
+      "height": 440,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "rect",
+      "fill": "rgba(2,6,23,0.48)",
+      "radius": 18,
+      "entrance": {
+        "type": "fade",
+        "durationMs": 700,
+        "delayMs": 150,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_pres",
+      "name": "Tagline",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 230,
+      "width": 760,
+      "height": 42,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "A FOREVER FILM BY TWO HEARTS",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 20,
+      "fontWeight": 600,
+      "color": "#fde68a",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 500,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_names",
+      "name": "Main Title",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 345,
+      "width": 860,
+      "height": 120,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "ROHAN & MEERA",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 74,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 1300,
+        "delayMs": 750,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Date",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 445,
+      "width": 720,
+      "height": 56,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "शुभ विवाह • 14 नवम्बर 2027 • उदयपुर",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 28,
+      "fontWeight": 500,
+      "color": "#e2e8f0",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 1050,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#e2e8f0",
+    "styleTag": "Cinema Widescreen",
+    "thumbnailSeed": 207
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Minimalist letterboxed widescreen wedding teaser with slow Ken-Burns zoom and soft bokeh.",
+      "hi": "स्लो ज़ूम और लेटरबॉक्स बार वाला सिनेमैटिक वेडिंग इनविटेशन।"
+    },
+    "tags": [
+      "wedding",
+      "cinematic",
+      "minimal",
+      "widescreen"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "967e30625687c6f8"
+  }
+}

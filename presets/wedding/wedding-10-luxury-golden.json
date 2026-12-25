@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wedding-10-luxury-golden",
+  "name": {
+    "en": "Luxury Golden Wedding",
+    "hi": "लक्ज़री गोल्डन विवाह"
+  },
+  "category": "wedding",
+  "aspectRatio": "1:1",
+  "dimensions": {
+    "width": 1080,
+    "height": 1080
+  },
+  "durationMs": 9000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "radial",
+    "colors": [
+      "#1c1917",
+      "#0c0a09",
+      "#000000"
+    ],
+    "angle": 45,
+    "motif": "mandala",
+    "motifColor": "#d97706",
+    "motifOpacity": 0.16
+  },
+  "particles": {
+    "enabled": true,
+    "type": "sparkles",
+    "color": "#fef08a",
+    "secondaryColor": "#d97706",
+    "count": 60,
+    "maxLowEndCount": 18,
+    "speed": 0.8,
+    "size": 10,
+    "opacity": 0.9
+  },
+  "layers": [
+    {
+      "id": "orn_ring",
+      "name": "Golden Crest",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 540,
+      "width": 820,
+      "height": 820,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 0.32,
+      "ornamentType": "royal_mandala",
+      "color": "#d97706",
+      "secondaryColor": "#fef08a",
+      "strokeWidth": 3,
+      "ambient": "spin",
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 850,
+        "delayMs": 100,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "shp_inner",
+      "name": "Obsidian Medallion",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 540,
+      "width": 620,
+      "height": 620,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "circle",
+      "fill": "rgba(12,10,9,0.88)",
+      "stroke": "#f5c451",
+      "strokeWidth": 5,
+      "radius": 18,
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 700,
+        "delayMs": 250,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_crown",
+      "name": "Gold Crown",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 315,
+      "width": 110,
+      "height": 72,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "crown",
+      "color": "#f5c451",
+      "secondaryColor": "#fde68a",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 850,
+        "delayMs": 400,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_mono",
+      "name": "Monogram",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 425,
+      "width": 420,
+      "height": 110,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "S ♥ A",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 76,
+      "fontWeight": 800,
+      "color": "#fde68a",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 900,
+        "delayMs": 550,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "shp_div",
+      "name": "Line",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 505,
+      "width": 320,
+      "height": 3,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "line",
+      "fill": "none",
+      "stroke": "#f5c451",
+      "strokeWidth": 2,
+      "radius": 18,
+      "entrance": {
+        "type": "curtainReveal",
+        "durationMs": 700,
+        "delayMs": 700,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_names",
+      "name": "Full Names",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 575,
+      "width": 560,
+      "height": 80,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Shreya & Aditya",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 50,
+      "fontWeight": 700,
+      "color": "#fffbeb",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 850,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Blessing",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 655,
+      "width": 520,
+      "height": 56,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "शुभ विवाह • सादर आमंत्रण",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 30,
+      "fontWeight": 600,
+      "color": "#f5c451",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 1000,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_date",
+      "name": "Date",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 735,
+      "width": 420,
+      "height": 46,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "05 FEBRUARY 2027",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#fef3c7",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 1150,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#f59e0b",
+    "styleTag": "Obsidian Gold Crest",
+    "thumbnailSeed": 210
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Square monogram emblem luxury wedding invite on obsidian black with spinning golden mandala.",
+      "hi": "ब्लैक एंड गोल्ड मोनोग्राम एम्बलम के साथ प्रीमियम शाही वेडिंग कार्ड।"
+    },
+    "tags": [
+      "wedding",
+      "luxury",
+      "monogram",
+      "gold"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "88d87e53a6ddeb03"
+  }
+}

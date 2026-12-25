@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "picnic-18-family-picnic",
+  "name": {
+    "en": "Family Picnic Animation",
+    "hi": "फ़ैमिली पिकनिक एनिमेशन"
+  },
+  "category": "picnic",
+  "aspectRatio": "4:5",
+  "dimensions": {
+    "width": 864,
+    "height": 1080
+  },
+  "durationMs": 7500,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "radial",
+    "colors": [
+      "#fef9c3",
+      "#fed7aa",
+      "#bbf7d0"
+    ],
+    "angle": 180,
+    "motif": "sunburst",
+    "motifColor": "#f59e0b",
+    "motifOpacity": 0.14
+  },
+  "particles": {
+    "enabled": true,
+    "type": "bubbles",
+    "color": "#ffffff",
+    "secondaryColor": "#fde047",
+    "count": 36,
+    "maxLowEndCount": 12,
+    "speed": 0.72,
+    "size": 14,
+    "opacity": 0.78
+  },
+  "layers": [
+    {
+      "id": "orn_gar",
+      "name": "Picnic Flags",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 118,
+      "width": 790,
+      "height": 110,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "garland",
+      "color": "#ea580c",
+      "secondaryColor": "#16a34a",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 850,
+        "delayMs": 120,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_rib",
+      "name": "Header Ribbon",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 240,
+      "width": 620,
+      "height": 86,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "banner_ribbon",
+      "color": "#16a34a",
+      "secondaryColor": "#bbf7d0",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "curtainReveal",
+        "durationMs": 850,
+        "delayMs": 280,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_head",
+      "name": "Title",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 240,
+      "width": 560,
+      "height": 72,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "SUNDAY PICNIC!",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 42,
+      "fontWeight": 900,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 480,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_fam",
+      "name": "Family Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 545,
+      "width": 620,
+      "height": 440,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Family Group Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 32,
+      "borderColor": "#ffffff",
+      "borderWidth": 12,
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 950,
+        "delayMs": 450,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Line",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 855,
+      "width": 680,
+      "height": 64,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "परिवार संग खुशनुमा पल और हँसी ☀️",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 32,
+      "fontWeight": 800,
+      "color": "#14532d",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 800,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_loc",
+      "name": "Location Tag",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 432,
+      "y": 938,
+      "width": 460,
+      "height": 50,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "LODHI GARDEN • 2026",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "#ea580c",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "riseBounce",
+        "durationMs": 900,
+        "delayMs": 1000,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#ea580c",
+    "styleTag": "Sunny Family",
+    "thumbnailSeed": 418
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Warm sunny picnic template with ribbon banner, bunting flags, and rounded family portrait card.",
+      "hi": "परिवार के साथ पिकनिक की खुशियों के लिए धूप, झंडियों और रिबन वाला टेम्पलेट।"
+    },
+    "tags": [
+      "picnic",
+      "family",
+      "sunny",
+      "outdoor"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "2cf218319c044004"
+  }
+}

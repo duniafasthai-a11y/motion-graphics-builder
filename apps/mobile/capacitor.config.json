@@ -1,0 +1,13 @@
+{
+  "appId": "com.motioncraft.builder",
+  "appName": "MotionCraft Builder",
+  "webDir": "../website",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#080c17"
+  }
+}

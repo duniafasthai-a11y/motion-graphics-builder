@@ -1,0 +1,336 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "picnic-20-3d-travel-gallery",
+  "name": {
+    "en": "3D Travel Photo Gallery",
+    "hi": "3D ट्रैवल फ़ोटो गैलरी"
+  },
+  "category": "picnic",
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationMs": 9000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#0f172a",
+      "#1d4ed8",
+      "#0284c7"
+    ],
+    "angle": 135,
+    "motif": "grid",
+    "motifColor": "#7dd3fc",
+    "motifOpacity": 0.14
+  },
+  "particles": {
+    "enabled": true,
+    "type": "stars",
+    "color": "#fef08a",
+    "secondaryColor": "#7dd3fc",
+    "count": 48,
+    "maxLowEndCount": 16,
+    "speed": 0.85,
+    "size": 9,
+    "opacity": 0.85
+  },
+  "layers": [
+    {
+      "id": "txt_head",
+      "name": "Gallery Header",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 92,
+      "width": 920,
+      "height": 58,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "WANDERLUST GALLERY • सफ़रनामा",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 32,
+      "fontWeight": 800,
+      "color": "#e0f2fe",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 150,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_left",
+      "name": "Left Gallery Panel",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 230,
+      "y": 395,
+      "width": 290,
+      "height": 370,
+      "rotation": -5,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Stop 1",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 22,
+      "borderColor": "#38bdf8",
+      "borderWidth": 5,
+      "entrance": {
+        "type": "slideRight",
+        "durationMs": 950,
+        "delayMs": 300,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 300,
+          "x": 120,
+          "scaleX": 0.78,
+          "scaleY": 0.78
+        },
+        {
+          "timeMs": 1500,
+          "x": 230,
+          "scaleX": 0.92,
+          "scaleY": 0.92,
+          "easing": "easeOutBack"
+        },
+        {
+          "timeMs": 6000,
+          "x": 245,
+          "y": 382
+        }
+      ]
+    },
+    {
+      "id": "img_right",
+      "name": "Right Gallery Panel",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 1050,
+      "y": 395,
+      "width": 290,
+      "height": 370,
+      "rotation": 5,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Stop 3",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 22,
+      "borderColor": "#38bdf8",
+      "borderWidth": 5,
+      "entrance": {
+        "type": "slideLeft",
+        "durationMs": 950,
+        "delayMs": 300,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 300,
+          "x": 1160,
+          "scaleX": 0.78,
+          "scaleY": 0.78
+        },
+        {
+          "timeMs": 1500,
+          "x": 1050,
+          "scaleX": 0.92,
+          "scaleY": 0.92,
+          "easing": "easeOutBack"
+        },
+        {
+          "timeMs": 6000,
+          "x": 1035,
+          "y": 382
+        }
+      ]
+    },
+    {
+      "id": "img_center",
+      "name": "Center Hero Panel",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 375,
+      "width": 420,
+      "height": 420,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Featured View",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 26,
+      "borderColor": "#fde047",
+      "borderWidth": 7,
+      "ambient": "float",
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 950,
+        "delayMs": 480,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 480,
+          "scaleX": 0.55,
+          "scaleY": 0.55,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1650,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "opacity": 1,
+          "easing": "easeOutBack"
+        }
+      ]
+    },
+    {
+      "id": "orn_comp",
+      "name": "Mini Compass",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 628,
+      "width": 72,
+      "height": 72,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "compass",
+      "color": "#fde047",
+      "secondaryColor": "#38bdf8",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 850,
+        "delayMs": 780,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_foot",
+      "name": "Subtitle",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 678,
+      "width": 760,
+      "height": 44,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Collecting Moments, Not Things • 2026",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#bae6fd",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 950,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#38bdf8",
+    "styleTag": "3D Carousel Gallery",
+    "thumbnailSeed": 420
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Depth-layered 3-panel carousel travel gallery with floating center showcase and perspective tilt.",
+      "hi": "3D गहराई वाले तीन-पैनल कैरोसेल के साथ मॉडर्न ट्रैवल फ़ोटो गैलरी।"
+    },
+    "tags": [
+      "travel",
+      "3d",
+      "gallery",
+      "carousel"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "e09f7a02dd02aaf3"
+  }
+}

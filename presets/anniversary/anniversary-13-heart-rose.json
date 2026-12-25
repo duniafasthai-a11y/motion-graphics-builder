@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anniversary-13-heart-rose",
+  "name": {
+    "en": "Heart and Rose Celebration",
+    "hi": "दिल और गुलाब उत्सव"
+  },
+  "category": "anniversary",
+  "aspectRatio": "9:16",
+  "dimensions": {
+    "width": 720,
+    "height": 1280
+  },
+  "durationMs": 8500,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#881337",
+      "#be123c",
+      "#4c0519"
+    ],
+    "angle": 180,
+    "motif": "bokeh",
+    "motifColor": "#fecdd3",
+    "motifOpacity": 0.16
+  },
+  "particles": {
+    "enabled": true,
+    "type": "rose_petals",
+    "color": "#fda4af",
+    "secondaryColor": "#ffffff",
+    "count": 56,
+    "maxLowEndCount": 16,
+    "speed": 0.85,
+    "size": 14,
+    "opacity": 0.85
+  },
+  "layers": [
+    {
+      "id": "orn_rose_l",
+      "name": "Top Rose L",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 130,
+      "y": 170,
+      "width": 150,
+      "height": 150,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "floral_corner",
+      "color": "#fecdd3",
+      "secondaryColor": "#fb7185",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 850,
+        "delayMs": 200,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_rose_r",
+      "name": "Top Rose R",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 590,
+      "y": 170,
+      "width": 150,
+      "height": 150,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "floral_corner",
+      "color": "#fecdd3",
+      "secondaryColor": "#fb7185",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 850,
+        "delayMs": 300,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_title",
+      "name": "Headline",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 290,
+      "width": 620,
+      "height": 88,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "Forever Yours",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 62,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 350,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_heart",
+      "name": "Heart Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 560,
+      "width": 440,
+      "height": 420,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Romantic Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "heart",
+      "radius": 20,
+      "borderColor": "#fde047",
+      "borderWidth": 7,
+      "ambient": "pulse",
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 950,
+        "delayMs": 520,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Poem",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 885,
+      "width": 620,
+      "height": 110,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "हर साल तुमसे प्यार\nऔर भी गहरा होता जाता है",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 36,
+      "fontWeight": 600,
+      "color": "#ffe4e6",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "typewriter",
+        "durationMs": 1400,
+        "delayMs": 850,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_foot",
+      "name": "Bottom Badge",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 1060,
+      "width": 540,
+      "height": 68,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "HAPPY ANNIVERSARY ❤️",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 30,
+      "fontWeight": 700,
+      "color": "#881337",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "#fde68a",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "riseBounce",
+        "durationMs": 900,
+        "delayMs": 1250,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#f43f5e",
+    "styleTag": "Velvet Rose",
+    "thumbnailSeed": 313
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Deep crimson vertical celebration centered on a golden-bordered heart portrait and drifting rose petals.",
+      "hi": "गहरे लाल गुलाब थीम, हार्ट फ़ोटो फ्रेम और हिंदी शायरी के साथ।"
+    },
+    "tags": [
+      "anniversary",
+      "heart",
+      "rose",
+      "vertical"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "aee2fb73f4302991"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MotionGraphicsTemplateV1",
+  "description": "Versioned declarative JSON schema (v1.0.0) for editable Motion Graphics Presets & Templates",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "category",
+    "aspectRatio",
+    "dimensions",
+    "durationMs",
+    "background",
+    "layers",
+    "metadata"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-_]{2,90}$" },
+    "name": {
+      "type": "object",
+      "required": ["en", "hi"],
+      "properties": {
+        "en": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "hi": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "category": { "enum": ["birthday", "wedding", "anniversary", "picnic"] },
+    "aspectRatio": { "enum": ["16:9", "9:16", "1:1", "4:5"] },
+    "dimensions": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 320, "maximum": 3840 },
+        "height": { "type": "integer", "minimum": 320, "maximum": 3840 }
+      }
+    },
+    "durationMs": { "type": "integer", "minimum": 1000, "maximum": 60000 },
+    "fps": { "type": "integer", "minimum": 12, "maximum": 60, "default": 30 },
+    "loop": { "type": "boolean", "default": true },
+    "background": {
+      "type": "object",
+      "required": ["type", "colors"],
+      "properties": {
+        "type": { "enum": ["solid", "gradient", "radial"] },
+        "colors": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string" } },
+        "angle": { "type": "number" },
+        "motif": { "type": "string" },
+        "motifColor": { "type": "string" },
+        "motifOpacity": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "particles": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "type": { "enum": ["confetti", "golden_dust", "rose_petals", "hearts", "sparkles", "bubbles", "stars", "leaves", "marigold", "bokeh", "ribbons", "diamonds"] },
+        "color": { "type": "string" },
+        "secondaryColor": { "type": "string" },
+        "count": { "type": "integer", "minimum": 0, "maximum": 160 },
+        "maxLowEndCount": { "type": "integer", "minimum": 0, "maximum": 60 },
+        "speed": { "type": "number", "minimum": 0.1, "maximum": 4 },
+        "size": { "type": "number", "minimum": 2, "maximum": 48 },
+        "opacity": { "type": "number", "minimum": 0.05, "maximum": 1 }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 80,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "x", "y", "width", "height"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "enum": ["text", "image", "video", "shape", "ornament"] },
+          "visible": { "type": "boolean" },
+          "locked": { "type": "boolean" },
+          "editable": { "type": "boolean" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "width": { "type": "number", "minimum": 1 },
+          "height": { "type": "number", "minimum": 1 },
+          "rotation": { "type": "number" },
+          "scaleX": { "type": "number" },
+          "scaleY": { "type": "number" },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+          "entrance": { "type": "object" },
+          "exit": { "type": "object" },
+          "keyframes": { "type": "array" }
+        }
+      }
+    },
+    "assets": { "type": "array" },
+    "preview": { "type": "object" },
+    "metadata": {
+      "type": "object",
+      "required": ["version", "status"],
+      "properties": {
+        "version": { "type": "string" },
+        "status": { "enum": ["draft", "pending_review", "published", "rejected", "archived"] },
+        "author": { "type": "string" },
+        "description": { "type": "object" },
+        "tags": { "type": "array" },
+        "layoutSignature": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "picnic-17-adventure-collage",
+  "name": {
+    "en": "Adventure Photo Collage",
+    "hi": "एडवेंचर फ़ोटो कोलाज"
+  },
+  "category": "picnic",
+  "aspectRatio": "1:1",
+  "dimensions": {
+    "width": 1080,
+    "height": 1080
+  },
+  "durationMs": 8000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#14532d",
+      "#166534",
+      "#052e16"
+    ],
+    "angle": 150,
+    "motif": "grid",
+    "motifColor": "#bbf7d0",
+    "motifOpacity": 0.1
+  },
+  "particles": {
+    "enabled": true,
+    "type": "leaves",
+    "color": "#86efac",
+    "secondaryColor": "#fde047",
+    "count": 40,
+    "maxLowEndCount": 14,
+    "speed": 0.85,
+    "size": 14,
+    "opacity": 0.72
+  },
+  "layers": [
+    {
+      "id": "orn_mt",
+      "name": "Mountain Range",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 865,
+      "width": 980,
+      "height": 290,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 0.55,
+      "ornamentType": "mountain",
+      "color": "#15803d",
+      "secondaryColor": "#22c55e",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 850,
+        "delayMs": 100,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_a",
+      "name": "Spot 1",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 285,
+      "y": 295,
+      "width": 340,
+      "height": 340,
+      "rotation": -3,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Trail 1",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 22,
+      "borderColor": "#fde047",
+      "borderWidth": 6,
+      "entrance": {
+        "type": "slideRight",
+        "durationMs": 950,
+        "delayMs": 250,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_b",
+      "name": "Spot 2",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 795,
+      "y": 295,
+      "width": 340,
+      "height": 340,
+      "rotation": 3,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Summit",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 22,
+      "borderColor": "#ffffff",
+      "borderWidth": 6,
+      "entrance": {
+        "type": "slideLeft",
+        "durationMs": 950,
+        "delayMs": 380,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_c",
+      "name": "Spot 3",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 620,
+      "width": 420,
+      "height": 280,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Campfire",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 22,
+      "borderColor": "#86efac",
+      "borderWidth": 6,
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 950,
+        "delayMs": 520,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_badge",
+      "name": "Adventure Stamp",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 125,
+      "width": 520,
+      "height": 64,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "EXPLORE • एडवेंचर",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 34,
+      "fontWeight": 900,
+      "color": "#052e16",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "#fde047",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 900,
+        "delayMs": 650,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_foot",
+      "name": "Trip Title",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 540,
+      "y": 915,
+      "width": 760,
+      "height": 72,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "ROAD TRIP TO LADAKH",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 44,
+      "fontWeight": 900,
+      "color": "#f0fdf4",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 900,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#22c55e",
+    "styleTag": "Forest Explorer",
+    "thumbnailSeed": 417
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Forest-green 3-shot outdoor adventure grid anchored by geometric mountain peaks and drifting leaves.",
+      "hi": "जंगल और पहाड़ों की थीम वाला 3-फ़ोटो एडवेंचर रोड ट्रिप कोलाज।"
+    },
+    "tags": [
+      "travel",
+      "adventure",
+      "mountains",
+      "collage"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "a9bc2f1f2dd72115"
+  }
+}

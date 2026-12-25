@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "picnic-16-cinematic-travel",
+  "name": {
+    "en": "Cinematic Travel Memories",
+    "hi": "सिनेमैटिक ट्रैवल मेमोरीज़"
+  },
+  "category": "picnic",
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationMs": 8500,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#0c4a6e",
+      "#0369a1",
+      "#0f172a"
+    ],
+    "angle": 115,
+    "motif": "waves",
+    "motifColor": "#bae6fd",
+    "motifOpacity": 0.14
+  },
+  "particles": {
+    "enabled": true,
+    "type": "leaves",
+    "color": "#bae6fd",
+    "secondaryColor": "#fef08a",
+    "count": 32,
+    "maxLowEndCount": 12,
+    "speed": 0.65,
+    "size": 12,
+    "opacity": 0.55
+  },
+  "layers": [
+    {
+      "id": "orn_film_t",
+      "name": "Top Film Strip",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 56,
+      "width": 1280,
+      "height": 72,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "film_strip",
+      "color": "#0f172a",
+      "secondaryColor": "#475569",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "slideLeft",
+        "durationMs": 850,
+        "delayMs": 0,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_film_b",
+      "name": "Bottom Film Strip",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 664,
+      "width": 1280,
+      "height": 72,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "film_strip",
+      "color": "#0f172a",
+      "secondaryColor": "#475569",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "slideRight",
+        "durationMs": 850,
+        "delayMs": 0,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_wide",
+      "name": "Landscape Shot",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 470,
+      "y": 355,
+      "width": 690,
+      "height": 420,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Travel Landscape Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rounded",
+      "radius": 16,
+      "borderColor": "#ffffff",
+      "borderWidth": 6,
+      "entrance": {
+        "type": "zoomOut",
+        "durationMs": 950,
+        "delayMs": 200,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_comp",
+      "name": "Compass",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 1020,
+      "y": 225,
+      "width": 130,
+      "height": 130,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "compass",
+      "color": "#fde047",
+      "secondaryColor": "#38bdf8",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 850,
+        "delayMs": 400,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_place",
+      "name": "Destination",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 1020,
+      "y": 395,
+      "width": 360,
+      "height": 150,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "MANALI\n2026",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 62,
+      "fontWeight": 900,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideLeft",
+        "durationMs": 900,
+        "delayMs": 550,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Hindi Caption",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 1020,
+      "y": 520,
+      "width": 360,
+      "height": 64,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "पहाड़ों और वादियों की सैर",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 26,
+      "fontWeight": 600,
+      "color": "#bae6fd",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 850,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#0ea5e9",
+    "styleTag": "Film Reel Travel",
+    "thumbnailSeed": 416
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Widescreen cinema film-strip travel reel featuring compass needle motion and destination title card.",
+      "hi": "फ़िल्म स्ट्रिप, घूमते कंपास और लैंडस्केप फ़ोटो वाला ट्रैवल मेमोरीज़ प्रीसेट।"
+    },
+    "tags": [
+      "travel",
+      "cinematic",
+      "filmstrip",
+      "mountains"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "75e6a67d78f9bc86"
+  }
+}

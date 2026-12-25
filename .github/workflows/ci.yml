@@ -1,0 +1,80 @@
+name: MotionCraft CI/CD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  validate-and-test:
+    name: Validate Presets, Engine & API Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check Python backend & scripts
+        run: python -m py_compile backend/server.py backend/ai_preset_maker.py scripts/master_automation.py scripts/validate_presets.py scripts/generate_presets.py scripts/backup.py scripts/restore.py
+
+      - name: Validate all 20 unique presets against Schema v1.0.0
+        run: python scripts/validate_presets.py 20
+
+      - name: Run unit & SQLite REST API integration tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build Netlify & Firebase static bundle (dist/)
+        run: python scripts/build_netlify.py
+
+      - name: Verify backup creation
+        run: python scripts/backup.py ci-check
+
+      - name: Upload QA, static dist & backup artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: motioncraft-ci-artifacts
+          path: |
+            dist/
+            reports/
+            backups/*.zip
+
+  docker-build:
+    name: Verify Production Docker Image
+    needs: validate-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build production container image
+        run: docker build -t motioncraft-builder:ci .
+
+      - name: Smoke test container /api/health
+        run: |
+          docker run -d --name mc-smoke -p 8787:8787 motioncraft-builder:ci
+          sleep 3
+          curl -sf http://127.0.0.1:8787/api/health
+          docker stop mc-smoke && docker rm mc-smoke
+
+  deploy-production:
+    name: Trigger Production Deploy (Render Hook)
+    needs: docker-build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deploy Hook (when configured)
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL secret not configured yet — skipping auto-deploy."
+            exit 0
+          fi
+          curl -sf -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "Production deploy hook triggered successfully."

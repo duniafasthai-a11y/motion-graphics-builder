@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "birthday-01-golden-celebration",
+  "name": {
+    "en": "Golden Birthday Celebration",
+    "hi": "गोल्डन जन्मदिन उत्सव"
+  },
+  "category": "birthday",
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationMs": 8000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "radial",
+    "colors": [
+      "#3b2505",
+      "#1c1204",
+      "#090601"
+    ],
+    "angle": 135,
+    "motif": "sunburst",
+    "motifColor": "#f5c451",
+    "motifOpacity": 0.11
+  },
+  "particles": {
+    "enabled": true,
+    "type": "golden_dust",
+    "color": "#fde047",
+    "secondaryColor": "#f59e0b",
+    "count": 65,
+    "maxLowEndCount": 18,
+    "speed": 0.85,
+    "size": 9,
+    "opacity": 0.88
+  },
+  "layers": [
+    {
+      "id": "orn_frame",
+      "name": "Gold Frame",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 360,
+      "width": 1180,
+      "height": 620,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "wedding_frame",
+      "color": "#f5c451",
+      "secondaryColor": "#fef08a",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "curtainReveal",
+        "durationMs": 900,
+        "delayMs": 50,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_crown",
+      "name": "Royal Crown",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 145,
+      "width": 110,
+      "height": 74,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "crown",
+      "color": "#facc15",
+      "secondaryColor": "#fef08a",
+      "strokeWidth": 3,
+      "ambient": "pulse",
+      "entrance": {
+        "type": "riseBounce",
+        "durationMs": 850,
+        "delayMs": 250,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_star",
+      "name": "Birthday Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 275,
+      "y": 365,
+      "width": 300,
+      "height": 360,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Birthday Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "arch",
+      "radius": 20,
+      "borderColor": "#f5c451",
+      "borderWidth": 7,
+      "entrance": {
+        "type": "slideRight",
+        "durationMs": 950,
+        "delayMs": 350,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 0,
+          "x": 180,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1200,
+          "x": 275,
+          "opacity": 1,
+          "easing": "easeOutBack"
+        },
+        {
+          "timeMs": 7000,
+          "x": 285,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "id": "txt_kicker",
+      "name": "Occasion Tag",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 790,
+      "y": 225,
+      "width": 620,
+      "height": 56,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "HAPPY BIRTHDAY • जन्मदिन मुबारक",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 26,
+      "fontWeight": 600,
+      "color": "#fde68a",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 300,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_name",
+      "name": "Birthday Name",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 790,
+      "y": 325,
+      "width": 640,
+      "height": 110,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "AARAV SHARMA",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 66,
+      "fontWeight": 800,
+      "color": "#fffbeb",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 900,
+        "delayMs": 500,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 500,
+          "scaleX": 0.85,
+          "scaleY": 0.85
+        },
+        {
+          "timeMs": 1800,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "easing": "easeOutBack"
+        },
+        {
+          "timeMs": 5000,
+          "scaleX": 1.04,
+          "scaleY": 1.04
+        }
+      ]
+    },
+    {
+      "id": "shp_line",
+      "name": "Gold Divider",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 790,
+      "y": 398,
+      "width": 420,
+      "height": 4,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "line",
+      "fill": "none",
+      "stroke": "#f5c451",
+      "strokeWidth": 3,
+      "radius": 18,
+      "entrance": {
+        "type": "curtainReveal",
+        "durationMs": 700,
+        "delayMs": 700,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_wish",
+      "name": "Hindi Wish",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 790,
+      "y": 478,
+      "width": 600,
+      "height": 110,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "आपका जीवन खुशियाँ, सफलता और\nसदा मुस्कान से भरा रहे!",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 30,
+      "fontWeight": 500,
+      "color": "#fef3c7",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 900,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_date",
+      "name": "Date & Age",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 790,
+      "y": 575,
+      "width": 500,
+      "height": 46,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "26 DECEMBER • TURNING 25",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 22,
+      "fontWeight": 700,
+      "color": "#f59e0b",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "rgba(245,196,81,0.14)",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 900,
+        "delayMs": 1100,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#f5c451",
+    "styleTag": "Luxury Gold",
+    "thumbnailSeed": 101
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Luxurious dark-gold arched portrait birthday opener with sunburst glow and golden dust.",
+      "hi": "सुनहरे आर्क फ़ोटो फ्रेम और गोल्डन डस्ट के साथ रॉयल जन्मदिन टेम्पलेट।"
+    },
+    "tags": [
+      "birthday",
+      "gold",
+      "luxury",
+      "hindi"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "1c029045b4d05047"
+  }
+}

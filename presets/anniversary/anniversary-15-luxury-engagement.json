@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anniversary-15-luxury-engagement",
+  "name": {
+    "en": "Luxury Engagement Invitation",
+    "hi": "लक्ज़री सगाई निमंत्रण"
+  },
+  "category": "anniversary",
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationMs": 9000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "radial",
+    "colors": [
+      "#312e81",
+      "#1e1b4b",
+      "#090821"
+    ],
+    "angle": 135,
+    "motif": "diamonds",
+    "motifColor": "#e9d5ff",
+    "motifOpacity": 0.1
+  },
+  "particles": {
+    "enabled": true,
+    "type": "ribbons",
+    "color": "#f5c451",
+    "secondaryColor": "#e9d5ff",
+    "count": 46,
+    "maxLowEndCount": 14,
+    "speed": 0.72,
+    "size": 12,
+    "opacity": 0.8
+  },
+  "layers": [
+    {
+      "id": "orn_frame",
+      "name": "Royal Frame",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 360,
+      "width": 1180,
+      "height": 610,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "wedding_frame",
+      "color": "#e9d5ff",
+      "secondaryColor": "#f5c451",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "curtainReveal",
+        "durationMs": 850,
+        "delayMs": 100,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_ring_sm",
+      "name": "Engagement Ring",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 265,
+      "y": 250,
+      "width": 175,
+      "height": 175,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "diamond_ring",
+      "color": "#f5c451",
+      "secondaryColor": "#e9d5ff",
+      "strokeWidth": 3,
+      "ambient": "float",
+      "entrance": {
+        "type": "spinPop",
+        "durationMs": 850,
+        "delayMs": 280,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_kicker",
+      "name": "Tag",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 265,
+      "y": 420,
+      "width": 420,
+      "height": 82,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "ENGAGEMENT CEREMONY • सगाई निमंत्रण",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#fde68a",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 450,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_names",
+      "name": "Names",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 265,
+      "y": 535,
+      "width": 390,
+      "height": 165,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "TANVI\n&\nDEV",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 50,
+      "fontWeight": 700,
+      "color": "#ffffff",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 620,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_main",
+      "name": "Couple Feature",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 865,
+      "y": 360,
+      "width": 520,
+      "height": 470,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Couple Portrait",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "arch",
+      "radius": 20,
+      "borderColor": "#f5c451",
+      "borderWidth": 7,
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 950,
+        "delayMs": 450,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 450,
+          "scaleX": 0.85,
+          "scaleY": 0.85,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1600,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "easing": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "txt_date",
+      "name": "Venue Strip",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 865,
+      "y": 622,
+      "width": 540,
+      "height": 46,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "28 JANUARY 2027 • 7:00 PM • THE TAJ HALL",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "color": "#1e1b4b",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "#fde68a",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 900,
+        "delayMs": 950,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#c084fc",
+    "styleTag": "Royal Indigo Arch",
+    "thumbnailSeed": 315
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Asymmetric indigo & champagne gold editorial engagement invitation with arch portrait showcase.",
+      "hi": "इंडिगो और गोल्डन थीम में सगाई समारोह का प्रीमियम एसिमेट्रिक निमंत्रण।"
+    },
+    "tags": [
+      "engagement",
+      "luxury",
+      "invitation",
+      "arch"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "8a0c355ec0ab5e08"
+  }
+}

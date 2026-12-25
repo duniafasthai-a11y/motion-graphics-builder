@@ -1,0 +1,538 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wedding-06-royal-indian-wedding",
+  "name": {
+    "en": "Royal Indian Wedding",
+    "hi": "शाही भारतीय विवाह निमंत्रण"
+  },
+  "category": "wedding",
+  "aspectRatio": "16:9",
+  "dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationMs": 10000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "radial",
+    "colors": [
+      "#7f1d1d",
+      "#450a0a",
+      "#1f0404"
+    ],
+    "angle": 135,
+    "motif": "mandala",
+    "motifColor": "#f5c451",
+    "motifOpacity": 0.14
+  },
+  "particles": {
+    "enabled": true,
+    "type": "marigold",
+    "color": "#f59e0b",
+    "secondaryColor": "#fbbf24",
+    "count": 58,
+    "maxLowEndCount": 18,
+    "speed": 0.72,
+    "size": 12,
+    "opacity": 0.85
+  },
+  "layers": [
+    {
+      "id": "orn_frame",
+      "name": "Royal Border",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 360,
+      "width": 1200,
+      "height": 640,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "wedding_frame",
+      "color": "#f5c451",
+      "secondaryColor": "#fde68a",
+      "strokeWidth": 4,
+      "entrance": {
+        "type": "curtainReveal",
+        "durationMs": 1000,
+        "delayMs": 60,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_mandala",
+      "name": "Center Mandala",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 360,
+      "width": 560,
+      "height": 560,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 0.22,
+      "ornamentType": "royal_mandala",
+      "color": "#f5c451",
+      "secondaryColor": "#fde68a",
+      "strokeWidth": 3,
+      "ambient": "spin",
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 1200,
+        "delayMs": 100,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_lotus_top",
+      "name": "Top Lotus",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 118,
+      "width": 128,
+      "height": 86,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "lotus",
+      "color": "#fbbf24",
+      "secondaryColor": "#fef3c7",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 850,
+        "delayMs": 250,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_diya_l",
+      "name": "Left Diya",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 145,
+      "y": 590,
+      "width": 96,
+      "height": 86,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "diya",
+      "color": "#f59e0b",
+      "secondaryColor": "#fef08a",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "fade",
+        "durationMs": 850,
+        "delayMs": 700,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "orn_diya_r",
+      "name": "Right Diya",
+      "type": "ornament",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 1135,
+      "y": 590,
+      "width": 96,
+      "height": 86,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "ornamentType": "diya",
+      "color": "#f59e0b",
+      "secondaryColor": "#fef08a",
+      "strokeWidth": 3,
+      "entrance": {
+        "type": "fade",
+        "durationMs": 850,
+        "delayMs": 700,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_mantra",
+      "name": "Shubh Invocation",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 185,
+      "width": 620,
+      "height": 56,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "॥ श्री गणेशाय नमः ॥",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 32,
+      "fontWeight": 700,
+      "color": "#fde68a",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 300,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_bride",
+      "name": "Bride Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 235,
+      "y": 390,
+      "width": 260,
+      "height": 320,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "वधू फ़ोटो (Bride)",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "arch",
+      "radius": 20,
+      "borderColor": "#f5c451",
+      "borderWidth": 6,
+      "entrance": {
+        "type": "slideRight",
+        "durationMs": 950,
+        "delayMs": 420,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 420,
+          "x": 160,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1450,
+          "x": 235,
+          "opacity": 1,
+          "easing": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "img_groom",
+      "name": "Groom Photo",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 1045,
+      "y": 390,
+      "width": 260,
+      "height": 320,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "वर फ़ोटो (Groom)",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "arch",
+      "radius": 20,
+      "borderColor": "#f5c451",
+      "borderWidth": 6,
+      "entrance": {
+        "type": "slideLeft",
+        "durationMs": 950,
+        "delayMs": 420,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 420,
+          "x": 1120,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1450,
+          "x": 1045,
+          "opacity": 1,
+          "easing": "easeOutCubic"
+        }
+      ]
+    },
+    {
+      "id": "txt_couple",
+      "name": "Couple Names",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 315,
+      "width": 560,
+      "height": 110,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "राहुल  संग  नेहा",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 62,
+      "fontWeight": 800,
+      "color": "#fffbeb",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "zoomIn",
+        "durationMs": 900,
+        "delayMs": 620,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": [
+        {
+          "timeMs": 620,
+          "scaleX": 0.8,
+          "scaleY": 0.8,
+          "opacity": 0
+        },
+        {
+          "timeMs": 1800,
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "opacity": 1,
+          "easing": "easeOutBack"
+        }
+      ]
+    },
+    {
+      "id": "txt_couple_en",
+      "name": "English Names",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 392,
+      "width": 520,
+      "height": 48,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "RAHUL  &  NEHA",
+      "fontFamily": "Georgia, \"Noto Sans Devanagari\", \"Times New Roman\", serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#f5c451",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "fade",
+        "durationMs": 900,
+        "delayMs": 850,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_invite",
+      "name": "Invitation Text",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 485,
+      "width": 520,
+      "height": 96,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "सपरिवार सादर आमंत्रित हैं\nशुभ विवाह समारोह",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 30,
+      "fontWeight": 600,
+      "color": "#fef3c7",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideUp",
+        "durationMs": 900,
+        "delayMs": 980,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_venue",
+      "name": "Date & Venue",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 640,
+      "y": 588,
+      "width": 560,
+      "height": 54,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "18 फ़रवरी 2027 • रॉयल पैलेस, जयपुर",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "color": "#fffbeb",
+      "align": "center",
+      "lineHeight": 1.28,
+      "bgFill": "rgba(245,196,81,0.22)",
+      "bgRadius": 16,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "popIn",
+        "durationMs": 900,
+        "delayMs": 1200,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#f5c451",
+    "styleTag": "Royal Heritage",
+    "thumbnailSeed": 206
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Flagship reference template: Royal maroon & gold Indian wedding invitation with rotating mandala, lotus, glowing diyas, dual arch portraits, and Hindi calligraphy.",
+      "hi": "मुख्य रेफ़रेंस प्रीसेट: शाही मैरून और गोल्डन भारतीय विवाह निमंत्रण, घूमते मंडला, दीयों और दो आर्क फ़ोटो फ्रेम के साथ।"
+    },
+    "tags": [
+      "wedding",
+      "indian",
+      "royal",
+      "hindi",
+      "reference"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "fe05adb4b6e89ad4"
+  }
+}

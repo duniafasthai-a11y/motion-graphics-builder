@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "picnic-19-polaroid-memories",
+  "name": {
+    "en": "Polaroid Photo Memories",
+    "hi": "पोलरॉइड फ़ोटो मेमोरीज़"
+  },
+  "category": "picnic",
+  "aspectRatio": "9:16",
+  "dimensions": {
+    "width": 720,
+    "height": 1280
+  },
+  "durationMs": 8000,
+  "fps": 30,
+  "loop": true,
+  "background": {
+    "type": "gradient",
+    "colors": [
+      "#f59e0b",
+      "#d97706",
+      "#78350f"
+    ],
+    "angle": 155,
+    "motif": "halftone",
+    "motifColor": "#fef3c7",
+    "motifOpacity": 0.16
+  },
+  "particles": {
+    "enabled": true,
+    "type": "bokeh",
+    "color": "#fef3c7",
+    "secondaryColor": "#ffffff",
+    "count": 38,
+    "maxLowEndCount": 14,
+    "speed": 0.6,
+    "size": 16,
+    "opacity": 0.42
+  },
+  "layers": [
+    {
+      "id": "shp_p1",
+      "name": "Polaroid Card 1",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 310,
+      "y": 390,
+      "width": 390,
+      "height": 440,
+      "rotation": -7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "polaroid_frame",
+      "fill": "#fffbeb",
+      "radius": 18,
+      "shadow": {
+        "color": "rgba(0,0,0,0.35)",
+        "blur": 26,
+        "offsetY": 14
+      },
+      "entrance": {
+        "type": "swingIn",
+        "durationMs": 700,
+        "delayMs": 200,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_p1",
+      "name": "Polaroid Photo 1",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 310,
+      "y": 355,
+      "width": 340,
+      "height": 320,
+      "rotation": -7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Day 1 Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rect",
+      "radius": 20,
+      "borderColor": "#e5e7eb",
+      "borderWidth": 2,
+      "entrance": {
+        "type": "swingIn",
+        "durationMs": 950,
+        "delayMs": 200,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "shp_p2",
+      "name": "Polaroid Card 2",
+      "type": "shape",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 425,
+      "y": 730,
+      "width": 390,
+      "height": 440,
+      "rotation": 6,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "shapeType": "polaroid_frame",
+      "fill": "#fffbeb",
+      "radius": 18,
+      "shadow": {
+        "color": "rgba(0,0,0,0.35)",
+        "blur": 26,
+        "offsetY": 14
+      },
+      "entrance": {
+        "type": "swingIn",
+        "durationMs": 700,
+        "delayMs": 520,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 500,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "img_p2",
+      "name": "Polaroid Photo 2",
+      "type": "image",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 425,
+      "y": 695,
+      "width": 340,
+      "height": 320,
+      "rotation": 6,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "src": "",
+      "placeholderLabel": "Day 2 Photo",
+      "placeholderBg": "rgba(255,255,255,0.16)",
+      "mask": "rect",
+      "radius": 20,
+      "borderColor": "#e5e7eb",
+      "borderWidth": 2,
+      "entrance": {
+        "type": "swingIn",
+        "durationMs": 950,
+        "delayMs": 520,
+        "easing": "easeOutBack"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_top",
+      "name": "Top Tag",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 108,
+      "width": 560,
+      "height": 64,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "BEST TRIP EVER",
+      "fontFamily": "\"Segoe UI\", \"Noto Sans Devanagari\", system-ui, sans-serif",
+      "fontSize": 42,
+      "fontWeight": 900,
+      "color": "#fffbeb",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "slideDown",
+        "durationMs": 900,
+        "delayMs": 150,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    },
+    {
+      "id": "txt_hi",
+      "name": "Bottom Caption",
+      "type": "text",
+      "visible": true,
+      "locked": false,
+      "editable": true,
+      "x": 360,
+      "y": 1080,
+      "width": 580,
+      "height": 68,
+      "rotation": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "opacity": 1,
+      "text": "गोवा की यादें • 2026 🌴",
+      "fontFamily": "\"Noto Sans Devanagari\", \"Segoe UI\", \"Nirmala UI\", sans-serif",
+      "fontSize": 38,
+      "fontWeight": 800,
+      "color": "#fef3c7",
+      "align": "center",
+      "lineHeight": 1.28,
+      "shadow": {
+        "color": "rgba(0,0,0,0.45)",
+        "blur": 14,
+        "offsetY": 4
+      },
+      "entrance": {
+        "type": "typewriter",
+        "durationMs": 1100,
+        "delayMs": 850,
+        "easing": "easeOutCubic"
+      },
+      "exit": {
+        "type": "fade",
+        "durationMs": 550,
+        "easing": "easeInOutCubic"
+      },
+      "keyframes": []
+    }
+  ],
+  "assets": [],
+  "preview": {
+    "accentColor": "#f59e0b",
+    "styleTag": "Vintage Polaroid",
+    "thumbnailSeed": 419
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "status": "published",
+    "author": "Motion Designer & Preset Generator Agents",
+    "description": {
+      "en": "Tactile vertical stacked Polaroid instant-print frames swinging into view over golden-hour bokeh.",
+      "hi": "गोल्डन आवर बोकेह के ऊपर झूलते पोलरॉइड फ़ोटो फ्रेम्स।"
+    },
+    "tags": [
+      "travel",
+      "polaroid",
+      "vintage",
+      "vertical"
+    ],
+    "createdAt": "2026-12-25T19:09:51Z",
+    "updatedAt": "2026-12-25T19:09:51Z",
+    "layoutSignature": "4c69fc40a92b212b"
+  }
+}

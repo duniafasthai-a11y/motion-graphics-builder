@@ -56,7 +56,6 @@ export function mountEditor(container, initialTemplate, meta, ctx) {
           <button class="btn btn-sm" id="ed-redo" title="Ctrl+Y">↪ ${t(ctx.lang, "redo")}</button>
           <button class="btn btn-sm" id="ed-fs">⛶ ${t(ctx.lang, "fullscreen")}</button>
           <button class="btn btn-sm" id="ed-save-tpl" title="Save to Saved Templates">★ Template</button>
-          <button class="btn btn-sm" id="ed-submit-approval" title="Send to Admin Dashboard for approval">📨 Submit Approval</button>
           <button class="btn btn-sm btn-accent" id="ed-save">💾 ${t(ctx.lang, "save")}</button>
           <button class="btn btn-sm btn-success" id="ed-exp-png" title="Save rendered design image to Gallery / Downloads">📲 Save PNG</button>
           <button class="btn btn-sm" id="ed-share" title="Share design image directly (Gallery / WhatsApp / Instagram)">↗ Share</button>
@@ -677,14 +676,6 @@ export function mountEditor(container, initialTemplate, meta, ctx) {
   };
   container.querySelector("#ed-save").addEventListener("click", () => doSave(false));
   container.querySelector("#ed-save-tpl").addEventListener("click", () => doSave(true));
-  container.querySelector("#ed-submit-approval").addEventListener("click", async () => {
-    try {
-      const res = await API.submitForApproval(tpl, projectTitle || tpl.name?.en);
-      ctx.toast(`Submitted "${projectTitle}" to Admin Approvals (#/admin)!`, "success");
-    } catch (err) {
-      ctx.toast(`Submit failed: ${err.message}`, "error");
-    }
-  });
 
   // Helper to render the final design cleanly without editor selection handles
   const renderCleanDataUrl = (timeMs = currentTimeMs, mime = "image/png") => {

@@ -57,6 +57,8 @@ export function mountEditor(container, initialTemplate, meta, ctx) {
           <button class="btn btn-sm" id="ed-fs">⛶ ${t(ctx.lang, "fullscreen")}</button>
           <button class="btn btn-sm" id="ed-save-tpl" title="Save to Saved Templates">★ Template</button>
           <button class="btn btn-sm btn-accent" id="ed-save">💾 ${t(ctx.lang, "save")}</button>
+          <button class="btn btn-sm" id="ed-exp-png" title="Download rendered design image (PNG)">🖼 PNG</button>
+          <button class="btn btn-sm" id="ed-exp-webm" title="Record animated WebM video of this design">🎬 Video</button>
           <button class="btn btn-sm" id="ed-exp-json">${t(ctx.lang, "export_json")}</button>
           <button class="btn btn-sm btn-primary" id="ed-exp-zip">${t(ctx.lang, "export_zip")}</button>
         </div>
@@ -674,6 +676,88 @@ export function mountEditor(container, initialTemplate, meta, ctx) {
   container.querySelector("#ed-save").addEventListener("click", () => doSave(false));
   container.querySelector("#ed-save-tpl").addEventListener("click", () => doSave(true));
 
+  // Helper to render the final design cleanly without editor selection handles
+  const renderCleanDataUrl = (timeMs = currentTimeMs, mime = "image/png") => {
+    const prevGuides = renderer.showGuides;
+    const prevScale = renderer.quality;
+    renderer.showGuides = false;
+    renderer.setQuality("high");
+    renderer.render(tpl, timeMs, { forceScale: 1.0, playing: false });
+    const url = canvas.toDataURL(mime, 0.95);
+    renderer.showGuides = prevGuides;
+    renderer.setQuality(prevScale);
+    drawFrame();
+    return url;
+  };
+
+  container.querySelector("#ed-exp-png").addEventListener("click", () => {
+    try {
+      const dataUrl = renderCleanDataUrl(currentTimeMs, "image/png");
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = `${tpl.id}-design.png`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 300);
+      ctx.toast(`Downloaded ${tpl.id}-design.png (finished design!)`, "success");
+    } catch (err) { ctx.toast(err.message, "error"); }
+  });
+
+  container.querySelector("#ed-exp-webm").addEventListener("click", () => {
+    const btn = container.querySelector("#ed-exp-webm");
+    if (typeof MediaRecorder === "undefined" || typeof canvas.captureStream !== "function") {
+      return ctx.toast("Video recording is not supported in this browser.", "error");
+    }
+    const prevGuides = renderer.showGuides;
+    const prevPlaying = playing;
+    const prevTime = currentTimeMs;
+    const prevScale = quality;
+    const durMs = Math.min(12000, Math.max(2000, tpl.durationMs || 8000));
+    btn.disabled = true;
+    btn.textContent = "⏺ Recording...";
+    playing = false;
+    renderer.showGuides = false;
+    renderer.setQuality("high");
+
+    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+      ? "video/webm;codecs=vp9"
+      : MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "";
+    const stream = canvas.captureStream(30);
+    const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    const chunks = [];
+    recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${tpl.id}-animation.webm`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 600);
+      renderer.showGuides = prevGuides;
+      renderer.setQuality(prevScale);
+      currentTimeMs = prevTime;
+      playing = prevPlaying;
+      btn.disabled = false;
+      btn.textContent = "🎬 Video";
+      ctx.toast(`Downloaded ${tpl.id}-animation.webm!`, "success");
+    };
+
+    recorder.start();
+    const recStart = performance.now();
+    const stepRec = (now) => {
+      const elapsed = now - recStart;
+      renderer.render(tpl, Math.min(durMs, elapsed), { forceScale: 1.0, playing: true });
+      if (elapsed < durMs) {
+        requestAnimationFrame(stepRec);
+      } else {
+        recorder.stop();
+      }
+    };
+    requestAnimationFrame(stepRec);
+  });
+
   container.querySelector("#ed-exp-json").addEventListener("click", () => {
     try {
       const info = exportTemplateAsJson(tpl);
@@ -682,8 +766,9 @@ export function mountEditor(container, initialTemplate, meta, ctx) {
   });
   container.querySelector("#ed-exp-zip").addEventListener("click", () => {
     try {
-      const info = exportTemplateAsZip(tpl);
-      ctx.toast(`Exported ${info.filename} (${info.assetCount} embedded assets)`, "success");
+      const previewUrl = renderCleanDataUrl(currentTimeMs, "image/png");
+      const info = exportTemplateAsZip(tpl, previewUrl);
+      ctx.toast(`Exported ${info.filename} (preview.png + template.json + ${info.assetCount} asset(s))`, "success");
     } catch (err) { ctx.toast(err.message, "error"); }
   });
 
